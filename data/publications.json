@@ -698,7 +698,7 @@
    "doi": "https://doi.org/10.3390/s25196235",
    "pdf": "https://www.mdpi.com/1424-8220/25/19/6235/pdf?version=1759929881"
   },
-  "citations": 6,
+  "citations": 7,
   "openAccess": true,
   "scope": null,
   "id": "2025-mediotwall-securing-smart-healthcare-environments-through-iot"
@@ -801,7 +801,7 @@
   "year": 2025,
   "date": "2025-03-04",
   "type": "conference-paper",
-  "venue": "Lecture notes in networks and systems",
+  "venue": "Lecture Notes in Networks and Systems",
   "publisher": "Springer International Publishing",
   "abstract": null,
   "authors": [
@@ -877,7 +877,7 @@
   "year": 2024,
   "date": "2024-11-16",
   "type": "conference-paper",
-  "venue": "Lecture notes in networks and systems",
+  "venue": "Lecture Notes in Networks and Systems",
   "publisher": "Springer International Publishing",
   "abstract": null,
   "authors": [
@@ -1444,7 +1444,7 @@
   "year": 2023,
   "date": "2023-09-07",
   "type": "conference-paper",
-  "venue": "Lecture notes in computer science",
+  "venue": "Lecture Notes in Computer Science",
   "publisher": "Springer Science+Business Media",
   "abstract": null,
   "authors": [
@@ -1495,7 +1495,7 @@
   "year": 2023,
   "date": "2023-08-26",
   "type": "conference-paper",
-  "venue": "Law, governance and technology series",
+  "venue": "Law, Governance and Technology Series",
   "publisher": "Springer International Publishing",
   "abstract": null,
   "authors": [
@@ -1671,7 +1671,7 @@
   "year": 2022,
   "date": "2022-11-05",
   "type": "conference-paper",
-  "venue": "Lecture notes in networks and systems",
+  "venue": "Lecture Notes in Networks and Systems",
   "publisher": "Springer International Publishing",
   "abstract": null,
   "authors": [
@@ -2129,7 +2129,7 @@
   "year": 2021,
   "date": "2021-09-22",
   "type": "conference-paper",
-  "venue": "Advances in intelligent systems and computing",
+  "venue": "Advances in Intelligent Systems and Computing",
   "publisher": "Springer Nature",
   "abstract": null,
   "authors": [
@@ -3092,7 +3092,7 @@
   "year": 2020,
   "date": "2020-02-15",
   "type": "conference-paper",
-  "venue": "Communications in computer and information science",
+  "venue": "Communications in Computer and Information Science",
   "publisher": "Springer Science+Business Media",
   "abstract": null,
   "authors": [
@@ -4013,7 +4013,7 @@
   "year": 2018,
   "date": "2018-06-20",
   "type": "conference-paper",
-  "venue": "Lecture notes in computer science",
+  "venue": "Lecture Notes in Computer Science",
   "publisher": "Springer Science+Business Media",
   "abstract": null,
   "authors": [
@@ -4421,7 +4421,7 @@
    "doi": "https://doi.org/10.1016/j.cose.2017.11.019",
    "oa": "http://hdl.handle.net/10481/55284"
   },
-  "citations": 184,
+  "citations": 185,
   "openAccess": true,
   "scope": null,
   "id": "2017-r-locker-thwarting-ransomware-action-through-honeyfile"
@@ -5065,7 +5065,7 @@
   "year": 2016,
   "date": "2016-05-20",
   "type": "conference-paper",
-  "venue": "Lecture notes in computer science",
+  "venue": "Lecture Notes in Computer Science",
   "publisher": "Springer Science+Business Media",
   "abstract": null,
   "authors": [
@@ -5634,7 +5634,7 @@
   "year": 2015,
   "date": "2015-02-10",
   "type": "conference-paper",
-  "venue": "Lecture notes in computer science",
+  "venue": "Lecture Notes in Computer Science",
   "publisher": "Springer Science+Business Media",
   "abstract": null,
   "authors": [
@@ -6113,7 +6113,7 @@
   "year": 2014,
   "date": "2014-01-01",
   "type": "conference-paper",
-  "venue": "Communications in computer and information science",
+  "venue": "Communications in Computer and Information Science",
   "publisher": "Springer Science+Business Media",
   "abstract": null,
   "authors": [
@@ -6382,7 +6382,7 @@
   "year": 2013,
   "date": "2013-01-01",
   "type": "conference-paper",
-  "venue": "Lecture notes in computer science",
+  "venue": "Lecture Notes in Computer Science",
   "publisher": "Springer Science+Business Media",
   "abstract": null,
   "authors": [
@@ -6428,7 +6428,7 @@
   "year": 2013,
   "date": "2013-01-01",
   "type": "conference-paper",
-  "venue": "Lecture notes in computer science",
+  "venue": "Lecture Notes in Computer Science",
   "publisher": "Springer Science+Business Media",
   "abstract": null,
   "authors": [
@@ -6474,7 +6474,7 @@
   "year": 2013,
   "date": "2013-01-01",
   "type": "conference-paper",
-  "venue": "Lecture notes in computer science",
+  "venue": "Lecture Notes in Computer Science",
   "publisher": "Springer Science+Business Media",
   "abstract": null,
   "authors": [
@@ -6520,7 +6520,7 @@
   "year": 2013,
   "date": "2013-01-01",
   "type": "conference-paper",
-  "venue": "Communications in computer and information science",
+  "venue": "Communications in Computer and Information Science",
   "publisher": "Springer Science+Business Media",
   "abstract": null,
   "authors": [
