@@ -1,9 +1,3 @@
-"""Lee el contenido editorial del sitio (personas, proyectos, líneas).
-
-La ingesta no mantiene su propia lista de investigadores: la fuente de verdad
-es src/content/, igual que para la web.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -18,6 +12,8 @@ class Person:
     name: str
     orcid: str | None
     openalex: str | None
+    researcherid: str | None = None
+    active: bool = True
 
 
 @dataclass
@@ -54,6 +50,8 @@ def load_roster(content_dir: Path) -> Roster:
             name=d["name"],
             orcid=d.get("orcid"),
             openalex=d.get("openalex"),
+            researcherid=d.get("researcherid"),
+            active=d.get("active", True),
         )
         for pid, d in _load_dir(content_dir / "people")
     ]

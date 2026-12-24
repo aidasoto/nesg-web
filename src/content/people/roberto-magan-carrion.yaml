@@ -4,6 +4,8 @@ role: staff
 position: { en: Associate Professor, es: Profesor Titular de Universidad }
 orcid: 0000-0002-7744-7308
 openalex: A5085366817
+researcherid: T-4700-2017
+email: rmagan@ugr.es
 lines: [intrusion-detection, data-processing] # TODO confirmar
 links:
   scholar: https://scholar.google.com/citations?user=xJdPMqgAAAAJ

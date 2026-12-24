@@ -26,13 +26,24 @@ export async function getLines() {
   return (await getCollection('lines')).sort((a, b) => a.data.order - b.data.order);
 }
 
-export async function getPeople() {
-  return (await getCollection('people', (p) => p.data.active)).sort(
+const sortPeople = (list: Person[]) =>
+  list.sort(
     (a, b) =>
       ROLE_ORDER.indexOf(a.data.role) - ROLE_ORDER.indexOf(b.data.role) ||
       a.data.order - b.data.order ||
       a.data.name.localeCompare(b.data.name),
   );
+
+export async function getPeople() {
+  return sortPeople(await getCollection('people', (p) => p.data.active));
+}
+
+export async function getAlumni() {
+  return sortPeople(await getCollection('people', (p) => !p.data.active));
+}
+
+export async function getAllPeople() {
+  return [...(await getPeople()), ...(await getAlumni())];
 }
 
 export function projectStatus(p: Project): 'active' | 'finished' {
@@ -41,7 +52,7 @@ export function projectStatus(p: Project): 'active' | 'finished' {
 }
 
 export async function getProjects() {
-  return (await getCollection('projects')).sort((a, b) => +b.data.start - +a.data.start);
+  return (await getCollection('projects')).sort((a, b) => +(b.data.start ?? 0) - +(a.data.start ?? 0));
 }
 
 /** Fecha ordenable: la fecha completa si existe; si no, el año. */

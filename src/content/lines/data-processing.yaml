@@ -8,7 +8,23 @@ short:
   es: "Modelado y clasificación de tráfico, medición de redes y análisis de datos a gran escala."
 description:
   en: |
-    TODO: long description (to be written by the group).
+    The network metrics line takes advantage of multivariate analysis and machine learning tools to process and model data coming from networks and connected systems.
+
+    Applications include:
+
+    - Internet of Things (IoT)
+    - Industry 4.0
+    - Chemometrics
+    - Bioinformatics
+    - Personalised medicine
   es: |
-    TODO: descripción larga (a redactar por el grupo).
+    La línea de métricas de red aprovecha herramientas de análisis multivariante y de aprendizaje automático para procesar y modelar datos procedentes de redes y sistemas conectados.
+
+    Entre sus aplicaciones están:
+
+    - Internet de las Cosas (IoT)
+    - Industria 4.0
+    - Quimiometría
+    - Bioinformática
+    - Medicina personalizada
 keywords: [traffic classification, traffic modeling, network traffic, network measurement, internet background radiation, darknet, multivariate analysis, big data, visualization]

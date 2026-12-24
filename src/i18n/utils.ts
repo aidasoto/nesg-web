@@ -12,9 +12,9 @@ export function useTranslations(lang: Lang) {
 }
 
 /** Campo traducible { en, es? } → texto en el idioma pedido (fallback a inglés). */
-export function localize(field: { en: string; es?: string } | undefined, lang: Lang): string {
+export function localize(field: { en?: string; es?: string } | undefined, lang: Lang): string {
   if (!field) return '';
-  return field[lang] ?? field.en;
+  return field[lang] ?? field.en ?? field.es ?? '';
 }
 
 export function md(text: string | undefined): string {

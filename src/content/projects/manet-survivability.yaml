@@ -1,8 +1,6 @@
 # Fuente: https://produccioncientifica.ugr.es/proyectos/260247/detalle
-# Título oficial en español; el inglés es traducción → revisar.
 # TODO: summary / description (el portal no trae resumen). Líneas asignadas por el título → confirmar.
 title:
-  en: Survivability of MANETs against security incidents
   es: Supervivencia de redes MANET ante incidentes de seguridad
 type: research
 code: TEC2011-22579
@@ -14,6 +12,9 @@ lines:
 pi:
 - pedro-garcia-teodoro
 members:
+- jose-camacho-paez
+- jesus-esteban-diaz-verdejo
+- pablo-padilla-de-la-torre
 - gabriel-macia-fernandez
 - roberto-magan-carrion
 grantIds:

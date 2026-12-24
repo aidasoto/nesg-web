@@ -9,15 +9,18 @@ import Base from '@/layouts/Base.astro';
 import PersonCard from '@/components/PersonCard.astro';
 import SectionNav from '@/components/SectionNav.astro';
 import { langPaths, useTranslations } from '@/i18n/utils';
-import type { Lang } from '@/i18n/ui';
-import { getPeople, getProjects, getPublications, projectsByPerson, pubsByPerson, ROLE_ORDER } from '@/lib/data';
+import type { Lang, UIKey } from '@/i18n/ui';
+import { getAlumni, getPeople, getProjects, getPublications, projectsByPerson, pubsByPerson, ROLE_ORDER } from '@/lib/data';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 const es = lang === 'es';
-const [people, pubs, projects] = await Promise.all([getPeople(), getPublications(), getProjects()]);
-const groups = ROLE_ORDER.map((role) => ({ role, people: people.filter((p) => p.data.role === role) })).filter((g) => g.people.length);
+const [people, alumni, pubs, projects] = await Promise.all([getPeople(), getAlumni(), getPublications(), getProjects()]);
+const groups = [
+  ...ROLE_ORDER.map((role) => ({ role: role as string, people: people.filter((p) => p.data.role === role) })),
+  { role: 'alumni', people: alumni },
+].filter((g) => g.people.length);
 const counts = (id: string) => ({ pubs: pubsByPerson(pubs, id).length, projects: projectsByPerson(projects, id).length });
 const doctors = people.filter((p) => p.data.role !== 'student').length;
 ---
@@ -44,28 +47,23 @@ const doctors = people.filter((p) => p.data.role !== 'student').length;
     mode="filter"
     label={es ? 'Secciones' : 'Sections'}
     allLabel={es ? 'Todo el equipo' : 'Whole team'}
-    total={people.length}
-    items={groups.map((g) => ({ id: g.role, label: t(`team.${g.role}`), count: g.people.length }))}
+    total={people.length + alumni.length}
+    items={groups.map((g) => ({ id: g.role, label: t(`team.${g.role}` as UIKey), count: g.people.length }))}
   />
 
   <section class="section team">
     <div class="container">
       <div class="team__grid">
-        <h2 class="team__sep team__sep--global">
-          <span class="section-head__idx">01</span>
-          {es ? 'Dirección y personal investigador' : 'Group head & staff'}
-          <span class="kicker">{groups.filter((g) => g.role === 'head' || g.role === 'staff').reduce((n, g) => n + g.people.length, 0)}</span>
-        </h2>
         {groups.map((g, gi) => (
           <>
             <h2 class="team__sep" id={g.role} data-filter-item data-role={g.role}>
               <span class="section-head__idx">{String(gi + 1).padStart(2, '0')}</span>
-              {t(`team.${g.role}`)}
+              {t(`team.${g.role}` as UIKey)}
               <span class="kicker">{g.people.length}</span>
             </h2>
             {g.people.map((p) => (
               <div class:list={['team__cell', g.role === 'head' && 'team__cell--featured', 'reveal']} data-filter-item data-role={g.role}>
-                <PersonCard person={p} lang={lang} featured={g.role === 'head'} compact={g.role === 'student'} counts={counts(p.id)} />
+                <PersonCard person={p} lang={lang} featured={g.role === 'head'} compact={g.role === 'student' || g.role === 'alumni'} counts={counts(p.id)} />
               </div>
             ))}
           </>
@@ -90,9 +88,4 @@ const doctors = people.filter((p) => p.data.role !== 'student').length;
   .team__sep .kicker { margin-left: auto; }
   .team__cell--featured { grid-column: span 2; }
   @media (max-width: 700px) { .team__cell--featured { grid-column: auto; } }
-  /* Vista global: dirección + personal comparten título y fila (la tarjeta destacada no queda sola).
-     Al filtrar, cada sección muestra su propio título. */
-  :global(body:not([data-filtered='true'])) .team__sep[data-role='head'],
-  :global(body:not([data-filtered='true'])) .team__sep[data-role='staff'] { display: none; }
-  :global(body[data-filtered='true']) .team__sep--global { display: none; }
 </style>

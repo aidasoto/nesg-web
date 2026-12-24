@@ -31,8 +31,8 @@ const acyr = projects.find((p) => p.id === 'acyr-lab');
 const founded = new Date(site.founded);
 const milestones = [
   { date: founded, label: es ? 'Creación del NESG' : 'NESG is founded', note: 'Universidad de Granada', href: undefined as string | undefined, kind: 'founding' },
-  ...projects.map((p) => ({
-    date: p.data.start,
+  ...projects.filter((p) => p.data.start).map((p) => ({
+    date: p.data.start!,
     label: p.data.acronym ?? localize(p.data.title, lang),
     note: p.data.type === 'transfer' ? t('projects.transfer') : t('projects.research'),
     href: l(lang, `/projects/${p.id}/`),
@@ -130,7 +130,7 @@ const KIND: Record<string, string> = es
           <h3>{localize(acyr.data.title, lang)}</h3>
           <dl class="card-stats card-stats--text lab__meta" style="--cols:2">
             <div><dt>{t('projects.funder')}</dt><dd>{acyr.data.funder}</dd></div>
-            <div><dt>{t('projects.dates')}</dt><dd>{acyr.data.start.getFullYear()}–{acyr.data.end?.getFullYear()}</dd></div>
+            <div><dt>{t('projects.dates')}</dt><dd>{acyr.data.start?.getFullYear()}–{acyr.data.end?.getFullYear()}</dd></div>
           </dl>
           <span class="lab__go">{t('common.readMore')} →</span>
         </a>

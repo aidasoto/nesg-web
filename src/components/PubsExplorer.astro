@@ -17,10 +17,12 @@ const t = useTranslations(lang);
 
 const years = [...new Set(pubs.map((p) => p.data.year))].sort((a, b) => b - a);
 const types = [...new Set(pubs.map((p) => p.data.type))];
+const scopes = (['national', 'international'] as const).filter((s) => pubs.some((p) => p.data.scope === s));
 const authorsWithPubs = people.filter((person) => pubs.some((p) => p.data.authors.some((a) => a.person?.id === person.id)));
 const attrs = (p: Publication) => ({
   'data-year': p.data.year,
   'data-type': p.data.type,
+  'data-scope': p.data.scope ?? '',
   'data-date': pubDate(p),
   'data-cites': p.data.citations,
   'data-authors': ` ${p.data.authors.map((a) => a.person?.id).filter(Boolean).join(' ')} `,
@@ -40,6 +42,11 @@ const attrs = (p: Publication) => ({
   <label>{t('pubs.type')}
     <select name="type"><option value="">{t('pubs.any')}</option>{types.map((ty) => <option value={ty}>{t(`pubtype.${ty}` as UIKey)}</option>)}</select>
   </label>
+  {scopes.length > 0 && (
+    <label>{t('pubs.scope')}
+      <select name="scope"><option value="">{t('pubs.any')}</option>{scopes.map((s) => <option value={s}>{t(`pubscope.${s}` as UIKey)}</option>)}</select>
+    </label>
+  )}
   <label>{t('pubs.line')}
     <select name="line"><option value="">{t('pubs.any')}</option>{lines.map((ln) => <option value={ln.id}>{localize(ln.data.title, lang)}</option>)}</select>
   </label>
@@ -70,21 +77,21 @@ const attrs = (p: Publication) => ({
   const items = [...list.children] as HTMLElement[];
   const pageSize = Number(list.dataset.pageSize);
   const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
-  const keys = ['q', 'year', 'author', 'type', 'line', 'sort'] as const;
+  const keys = ['q', 'year', 'author', 'type', 'scope', 'line', 'sort'] as const;
   let page = 1;
 
   // Estado inicial desde la URL
   const params = new URLSearchParams(location.search);
-  keys.forEach((k) => { const v = params.get(k); if (v) (form.elements.namedItem(k) as HTMLInputElement).value = v; });
+  keys.forEach((k) => { const v = params.get(k); const el = form.elements.namedItem(k) as HTMLInputElement | null; if (v && el) el.value = v; });
   page = Number(params.get('page')) || 1;
 
   function render(resetPage = false) {
     if (resetPage) page = 1;
-    const f = Object.fromEntries(keys.map((k) => [k, (form.elements.namedItem(k) as HTMLInputElement).value.trim()]));
+    const f = Object.fromEntries(keys.map((k) => [k, ((form.elements.namedItem(k) as HTMLInputElement | null)?.value ?? '').trim()]));
     const q = f.q.toLowerCase();
     const match = items.filter((el) => {
       const d = el.dataset;
-      return (!q || d.text!.includes(q)) && (!f.year || d.year === f.year) && (!f.type || d.type === f.type)
+      return (!q || d.text!.includes(q)) && (!f.year || d.year === f.year) && (!f.type || d.type === f.type) && (!f.scope || d.scope === f.scope)
         && (!f.author || d.authors!.includes(` ${f.author} `)) && (!f.line || d.lines!.includes(` ${f.line} `));
     });
     const cmp: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {

@@ -16,7 +16,7 @@ const group = TYPE_GROUPS.find((g) => g.id === typeGroup(d.type))!;
   <div class="pub__year">{d.year}</div>
   <div class="pub__main">
     <div class="pub__meta">
-      <span class="pub__type" style={`--tag:${group.tag};--tag-edge:${group.tagEdge}`}>{t(`pubtype.${d.type}` as UIKey)}</span>
+      <span class="pub__type" style={`--tag:${group.tag};--tag-edge:${group.tagEdge}`}>{t(`pubtype.${d.type}` as UIKey)}{d.scope && ` · ${t(`pubscope.${d.scope}` as UIKey)}`}</span>
       {d.openAccess && <span class="pub__oa">OA</span>}
     </div>
     <h3 class="pub__title"><a href={l(lang, `/publications/${pub.id}/`)}>{d.title}</a></h3>

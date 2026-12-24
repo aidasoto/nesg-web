@@ -9,7 +9,7 @@ import YearStack from '@/components/charts/YearStack.astro';
 import Timeline from '@/components/charts/Timeline.astro';
 import { asset, formatDate, l, langs, localize, md, useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
-import { getPeople, getProjects, getPublications, neighbours, projectStatus, projectTeam, pubsByProject } from '@/lib/data';
+import { getAllPeople, getProjects, getPublications, neighbours, projectStatus, projectTeam, pubsByProject } from '@/lib/data';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -21,7 +21,7 @@ const t = useTranslations(lang);
 const d = project.data;
 
 const [projects, people, pubs, lines, partners] = await Promise.all([
-  getProjects(), getPeople(), getPublications(), getEntries(d.lines), getEntries(d.partners),
+  getProjects(), getAllPeople(), getPublications(), getEntries(d.lines), getEntries(d.partners),
 ]);
 const nb = neighbours(projects, project.id);
 const team = projectTeam(people, project);
@@ -34,9 +34,11 @@ const name = (p: typeof project) => p.data.acronym ?? localize(p.data.title, lan
 
 // Avance temporal
 const now = Date.now();
+const hasDates = Boolean(d.start);
 const end = d.end ?? new Date();
-const months = Math.max(1, Math.round((+end - +d.start) / (30.44 * 864e5)));
-const progress = Math.min(100, Math.max(0, ((now - +d.start) / (+end - +d.start)) * 100));
+const start = d.start ?? end;
+const months = Math.max(1, Math.round((+end - +start) / (30.44 * 864e5)));
+const progress = Math.min(100, Math.max(0, ((now - +start) / (+end - +start || 1)) * 100));
 const remaining = Math.max(0, Math.round((+end - now) / (30.44 * 864e5)));
 
 const jsonLd = {
@@ -47,7 +49,7 @@ const jsonLd = {
   identifier: d.code,
   description: d.summary ? localize(d.summary, lang) : undefined,
   funder: d.funder ? { '@type': 'Organization', name: d.funder } : undefined,
-  startDate: d.start.toISOString().slice(0, 10),
+  startDate: d.start?.toISOString().slice(0, 10),
   endDate: d.end?.toISOString().slice(0, 10),
   url: d.url,
 };
@@ -77,8 +79,8 @@ const jsonLd = {
       <dl class="spec">
         <div><dt>{t('projects.code')}</dt><dd><code>{d.code ?? '—'}</code></dd></div>
         <div><dt>{t('projects.funder')}</dt><dd>{d.funder ?? '—'}{d.call && ` · ${d.call}`}</dd></div>
-        <div><dt>{t('projects.dates')}</dt><dd>{formatDate(d.start, lang)} → {d.end ? formatDate(d.end, lang) : '…'}</dd></div>
-        <div><dt>{lang === 'es' ? 'Duración' : 'Duration'}</dt><dd>{months} {lang === 'es' ? 'meses' : 'months'}</dd></div>
+        <div><dt>{t('projects.dates')}</dt><dd>{d.start ? `${formatDate(d.start, lang)} → ${d.end ? formatDate(d.end, lang) : '…'}` : '—'}</dd></div>
+        {hasDates && <div><dt>{lang === 'es' ? 'Duración' : 'Duration'}</dt><dd>{months} {lang === 'es' ? 'meses' : 'months'}</dd></div>}
         <div><dt>{t('projects.area')}</dt><dd>{lines.length ? lines.map((ln) => <a class="tag" href={l(lang, `/research-lines/${ln.id}/`)}>{localize(ln.data.title, lang)}</a>) : '—'}</dd></div>
         {partners.length > 0 && <div><dt>{t('projects.partners')}</dt><dd>{partners.map((p) => p.data.name).join(', ')}</dd></div>}
         {d.url && <div><dt>{t('projects.website')}</dt><dd><a href={d.url} rel="noopener">{d.url}</a></dd></div>}
@@ -86,16 +88,20 @@ const jsonLd = {
       </dl>
 
       <figure class="viz prog">
-        <figcaption class="viz__head"><span class="kicker">{t('charts.progress')}</span><span class="kicker">{progress.toFixed(0)}%</span></figcaption>
-        <div class="prog__track" role="img" aria-label={`${t('charts.progress')}: ${progress.toFixed(0)}%`}>
-          <span class="prog__bar" style={`width:${progress}%`}></span>
-          {[25, 50, 75].map((m) => <i style={`left:${m}%`}></i>)}
-        </div>
-        <div class="prog__dates kicker"><span>{d.start.getFullYear()}</span><span>{end.getFullYear()}</span></div>
+        {hasDates && (
+          <>
+            <figcaption class="viz__head"><span class="kicker">{t('charts.progress')}</span><span class="kicker">{progress.toFixed(0)}%</span></figcaption>
+            <div class="prog__track" role="img" aria-label={`${t('charts.progress')}: ${progress.toFixed(0)}%`}>
+              <span class="prog__bar" style={`width:${progress}%`}></span>
+              {[25, 50, 75].map((m) => <i style={`left:${m}%`}></i>)}
+            </div>
+            <div class="prog__dates kicker"><span>{start.getFullYear()}</span><span>{end.getFullYear()}</span></div>
+          </>
+        )}
         <div class="stats prog__stats">
           <div class="stat"><span class="stat__value">{team.length}</span><span class="stat__label">{lang === 'es' ? 'investigadores' : 'researchers'}</span></div>
           <div class="stat"><span class="stat__value">{results.length}</span><span class="stat__label">{t('team.publications')}</span></div>
-          <div class="stat"><span class="stat__value">{status === 'active' ? remaining : months}</span><span class="stat__label">{status === 'active' ? (lang === 'es' ? 'meses restantes' : 'months left') : (lang === 'es' ? 'meses' : 'months')}</span></div>
+          {hasDates && <div class="stat"><span class="stat__value">{status === 'active' ? remaining : months}</span><span class="stat__label">{status === 'active' ? (lang === 'es' ? 'meses restantes' : 'months left') : (lang === 'es' ? 'meses' : 'months')}</span></div>}
         </div>
       </figure>
     </div>

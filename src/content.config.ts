@@ -22,6 +22,7 @@ import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const i18n = z.object({ en: z.string(), es: z.string().optional() });
+const i18nOriginal = i18n.partial().refine((v) => v.en || v.es, 'a title in at least one language is required');
 
 const lines = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/lines' }),
@@ -47,6 +48,7 @@ const people = defineCollection({
       photo: image().optional(),
       orcid: z.string().regex(/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/).optional(),
       openalex: z.string().optional(), // A123456789, si ORCID no basta
+      researcherid: z.string().optional(),
       email: z.email().optional(),
       lines: z.array(reference('lines')).default([]),
       bio: i18n.optional(),
@@ -68,13 +70,13 @@ const projects = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/projects' }),
   schema:
     z.object({
-      title: i18n,
+      title: i18nOriginal,
       acronym: z.string().optional(),
       type: z.enum(['research', 'transfer']),
       code: z.string().optional(), // Project ID / referencia de la convocatoria
       funder: z.string().optional(),
       call: z.string().optional(),
-      start: z.coerce.date(),
+      start: z.coerce.date().optional(),
       end: z.coerce.date().optional(),
       // Si no se indica, se deriva de `end` en build.
       status: z.enum(['active', 'finished']).optional(),
@@ -169,6 +171,8 @@ const pages = defineCollection({
 const author = z.object({
   name: z.string(),
   orcid: z.string().nullable().default(null),
+  openalex: z.string().nullable().default(null),
+  researcherid: z.string().nullable().default(null),
   person: reference('people').nullable().default(null), // miembro del grupo
 });
 
@@ -188,6 +192,7 @@ const publications = defineCollection({
       'dataset',
       'other',
     ]),
+    scope: z.enum(['national', 'international']).nullable().default(null),
     venue: z.string().nullable().default(null),
     publisher: z.string().nullable().default(null),
     abstract: z.string().nullable().default(null),

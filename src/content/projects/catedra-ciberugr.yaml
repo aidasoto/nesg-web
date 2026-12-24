@@ -1,9 +1,7 @@
 # Fuente: https://produccioncientifica.ugr.es/proyectos/796134/detalle
-# Título oficial en español; el inglés es traducción → revisar.
 # TODO: summary / description (el portal no trae resumen). Líneas asignadas por el título → confirmar.
 title:
-  en: 'CiberUGR Chair: agreement between the University of Granada and INCIBE to promote cybersecurity chairs in Spain'
-  es: 'Cátedra CiberUGR: convenio entre la Universidad de Granada e INCIBE para la promoción de cátedras de ciberseguridad en España'
+  es: 'Cátedra CiberUGR. Convenio de colaboración entre la Universidad de Granada y la S.M.E Instituto Nacional de Ciberseguridad de España M.P., S.A. para la promoción de cátedras de ciberseguridad en España. PRTR. Unión Europea - Next Generation EU.'
 acronym: CiberUGR
 type: transfer
 code: C025/24

@@ -10,9 +10,9 @@ import { esc } from '@/lib/charts';
 
 interface Props { projects: Project[]; lang: Lang; title: string; highlight?: string }
 const { projects, lang, title, highlight } = Astro.props;
-const items = [...projects].sort((a, b) => +a.data.start - +b.data.start);
+const items = projects.filter((p) => p.data.start).sort((a, b) => +a.data.start! - +b.data.start!);
 const now = new Date();
-const startYear = Math.min(...items.map((p) => p.data.start.getFullYear()));
+const startYear = items.length ? Math.min(...items.map((p) => p.data.start!.getFullYear())) : now.getFullYear();
 const endYear = Math.max(now.getFullYear(), ...items.map((p) => (p.data.end ?? now).getFullYear())) + 1;
 const span = +new Date(endYear, 0, 1) - +new Date(startYear, 0, 1);
 const pct = (d: Date) => ((+d - +new Date(startYear, 0, 1)) / span) * 100;
@@ -41,13 +41,13 @@ const types = [...new Set(items.map((p) => p.data.type))];
         const d = p.data;
         const end = d.end ?? now;
         const name = d.acronym ?? localize(d.title, lang);
-        const tip = `<b>${esc(name)}</b><br>${formatDate(d.start, lang)} → ${d.end ? formatDate(d.end, lang) : '…'}${d.code ? `<br>${esc(d.code)}` : ''}`;
+        const tip = `<b>${esc(name)}</b><br>${formatDate(d.start!, lang)} → ${d.end ? formatDate(d.end, lang) : '…'}${d.code ? `<br>${esc(d.code)}` : ''}`;
         return (
           <li class:list={[highlight === p.id && 'is-current']} data-status={projectStatus(p)} data-type={d.type}>
             <a href={l(lang, `/projects/${p.id}/`)} data-tip={tip}>
               <span class="tl__name">{name}</span>
               <span class="tl__lane">
-                <span class="tl__bar" style={`left:${pct(d.start)}%;width:${Math.max(0.8, pct(end) - pct(d.start))}%;background:${COLORS[d.type]};color:${COLORS[d.type]};--i:${i}`}></span>
+                <span class="tl__bar" style={`left:${pct(d.start!)}%;width:${Math.max(0.8, pct(end) - pct(d.start!))}%;background:${COLORS[d.type]};color:${COLORS[d.type]};--i:${i}`}></span>
               </span>
             </a>
           </li>

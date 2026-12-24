@@ -98,7 +98,10 @@ publication ──authors.person──► people ◄──pi/members── proje
 6. Descarta lo que no tenga ningún autor del grupo y escribe `data/publications.json` y `data/stats.json`.
 
 El script avisa de las publicaciones que se quedan sin línea, para revisarlas.
-ORCID, Crossref, DBLP y Semantic Scholar están como stubs en `ingest/nesg_ingest/sources/complementary.py`.
+Sources: OpenAlex (per-author works), ORCID (works each member declares, missing ones are fetched from OpenAlex or Crossref by DOI; also each author's ResearcherID) and Crossref (fills venue, publisher, abstract and date). Toggle them with `orcid` / `crossref` in `ingest/config.yaml`.
+Each author in `publications.json` carries `orcid`, `openalex` and `researcherid`. Members can set `researcherid` in their YAML; for everyone else it comes from their ORCID profile when declared.
+
+Weekly update: `.github/workflows/update-publications.yml` runs every Monday (and on demand), runs the ingest, commits `data/` if the publications changed and triggers `deploy.yml`. It aborts without writing if the result falls below `min_ratio` of the current publications. Optional repository variable `INGEST_MAILTO` sets the contact email sent to OpenAlex and Crossref.
 
 ## Estado / pendiente
 
@@ -112,7 +115,7 @@ ORCID, Crossref, DBLP y Semantic Scholar están como stubs en `ingest/nesg_inges
 - [ ] Resto de logos (ETSIIT, Ministerio/AEI, UE, INCIBE) → `public/assets/logos/` + `logo: /assets/logos/<fichero>.svg` en `src/content/partners/*.yaml`.
 - [ ] Fotos del equipo → `src/assets/people/` + `photo: ../../assets/people/<fichero>.jpg` en el YAML (Astro las optimiza).
 - [ ] Textos legales (aviso legal, privacidad).
-- [ ] Despliegue: elegir entre *pull* desde el servidor (timer systemd + symlink `current/`) o GitHub Actions + rsync. Cron semanal de `pnpm ingest && pnpm build`.
+- [ ] Despliegue: elegir entre *pull* desde el servidor (timer systemd + symlink `current/`) o GitHub Actions + rsync. El cron semanal ya está en `update-publications.yml`.
 - [ ] Cabeceras del servidor: CSP (permitir `frame-src https://www.openstreetmap.org` para el mapa), HSTS.
 - [ ] Diseño visual definitivo (los estilos actuales son provisionales y se basan en tokens CSS).
 - [ ] Gráficas interactivas (Observable Plot) si se quieren más allá del SVG por año.

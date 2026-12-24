@@ -22,12 +22,19 @@ const linkOrder = ['doi', 'pdf', 'oa', 'code', 'dataset'] as const;
 const color = TYPE_GROUPS.find((g) => g.id === typeGroup(d.type))!.color;
 const short = (s: string) => (s.length > 60 ? `${s.slice(0, 57)}…` : s);
 
+const ids = (a: { orcid: string | null; openalex: string | null; researcherid: string | null }) =>
+  [
+    a.orcid && ['ORCID', `https://orcid.org/${a.orcid}`],
+    a.openalex && ['OpenAlex', `https://openalex.org/authors/${a.openalex}`],
+    a.researcherid && ['ResearcherID', `https://www.webofscience.com/wos/author/rid/${a.researcherid}`],
+  ].filter(Boolean) as [string, string][];
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ScholarlyArticle',
   headline: d.title,
   datePublished: d.date ?? String(d.year),
-  author: d.authors.map((a) => ({ '@type': 'Person', name: a.name, ...(a.orcid && { sameAs: `https://orcid.org/${a.orcid}` }) })),
+  author: d.authors.map((a) => ({ '@type': 'Person', name: a.name, ...(ids(a).length && { sameAs: ids(a).map(([, u]) => u) }) })),
   isPartOf: d.venue ?? undefined,
   publisher: d.publisher ?? undefined,
   abstract: d.abstract ?? undefined,
@@ -55,11 +62,15 @@ const jsonLd = {
 
   <article class="container pubpage">
     <header class="pubh">
-      <p class="pubh__type"><i style={`background:${color}`}></i>{t(`pubtype.${d.type}` as UIKey)} · {d.year}{d.openAccess && <span class="tag">Open access</span>}</p>
+      <p class="pubh__type"><i style={`background:${color}`}></i>{t(`pubtype.${d.type}` as UIKey)}{d.scope && ` · ${t(`pubscope.${d.scope}` as UIKey)}`} · {d.year}{d.openAccess && <span class="tag">Open access</span>}</p>
       <h1>{d.title}</h1>
       <p class="pubh__authors">
         {d.authors.map((a, i) => (
-          <>{a.person ? <a href={l(lang, `/team/${a.person.id}/`)}><strong>{a.name}</strong></a> : a.name}{i < d.authors.length - 1 && ', '}</>
+          <>
+            {a.person ? <a href={l(lang, `/team/${a.person.id}/`)}><strong>{a.name}</strong></a> : a.name}
+            {ids(a).length > 0 && <sup class="aid">{ids(a).map(([k, u]) => <a href={u} rel="noopener" title={`${a.name} · ${k}`}>{k === 'ResearcherID' ? 'RID' : k === 'OpenAlex' ? 'OA' : 'ORCID'}</a>)}</sup>}
+            {i < d.authors.length - 1 && ', '}
+          </>
         ))}
       </p>
     </header>
@@ -95,6 +106,9 @@ const jsonLd = {
   .pubh h1 { font-size: clamp(1.6rem, 3.2vw, 2.5rem); line-height: 1.15; }
   .pubh__authors { color: var(--muted); }
   .pubh__authors a { color: var(--fg-strong); }
+  .pubh__authors .aid { margin-left: .2rem; font: 500 .62rem var(--font-mono); letter-spacing: .04em; }
+  .pubh__authors .aid a { color: var(--muted); margin-right: .3rem; text-decoration: none; border-bottom: 1px dotted currentColor; }
+  .pubh__authors .aid a:hover { color: var(--accent); }
   .pubgrid { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
   @media (max-width: 900px) { .pubgrid { grid-template-columns: 1fr; } }
   .pub-abstract { font-size: 1.02rem; line-height: 1.7; }

@@ -1,12 +1,13 @@
-"""Deduplicación, enlazado con el contenido editorial, overrides y estadísticas."""
-
 from __future__ import annotations
 
 import re
+import sys
+import unicodedata
 from collections import Counter
+from collections.abc import Callable
 from datetime import datetime, timezone
 
-from .normalize import slugify, strip_doi, title_key
+from .normalize import from_crossref, same_name, slugify, strip_doi, title_key
 from .roster import Roster
 
 TYPE_RANK = {"journal-article": 0, "conference-paper": 1, "book-chapter": 2, "book": 2, "thesis": 3, "dataset": 4, "other": 5, "preprint": 6}
@@ -17,17 +18,15 @@ def _richness(r: dict) -> int:
 
 
 def dedupe(records: list[dict]) -> list[dict]:
-    """1) por DOI; 2) por título normalizado + año ±1 (preprint ↔ versión publicada).
-
-    Se conserva la versión "mejor" (artículo > preprint, más metadatos) y se
-    heredan enlaces abiertos de la descartada.
-    """
     by_doi: dict[str, dict] = {}
     no_doi: list[dict] = []
     for r in records:
         if r.get("doi"):
             prev = by_doi.get(r["doi"])
-            by_doi[r["doi"]] = r if prev is None or _richness(r) > _richness(prev) else prev
+            best = r if prev is None or _richness(r) > _richness(prev) else prev
+            if prev is not None:
+                best["_claimed"] = sorted({*r.get("_claimed", []), *prev.get("_claimed", [])})
+            by_doi[r["doi"]] = best
         else:
             no_doi.append(r)
 
@@ -40,8 +39,9 @@ def dedupe(records: list[dict]) -> list[dict]:
         group.sort(key=lambda r: (TYPE_RANK.get(r["type"], 9), -_richness(r)))
         keep, *rest = group
         for other in rest:
+            keep["_claimed"] = sorted({*keep.get("_claimed", []), *other.get("_claimed", [])})
             if keep["year"] and other["year"] and abs(keep["year"] - other["year"]) > 1:
-                out.append(other)  # mismo título pero trabajo distinto
+                out.append(other)
                 continue
             for k, v in other.get("links", {}).items():
                 keep["links"].setdefault("oa" if k == "doi" else k, v)
@@ -52,16 +52,28 @@ def dedupe(records: list[dict]) -> list[dict]:
 
 
 def link(records: list[dict], roster: Roster, author_map: dict[str, str]) -> None:
-    """Autores → personas, papers → proyectos (por grant ID) y → líneas."""
     by_orcid = {p.orcid: p.id for p in roster.people if p.orcid}
     by_oa = {p.openalex: p.id for p in roster.people if p.openalex}
     by_oa.update(author_map)
+    by_id = {p.id: p for p in roster.people}
     grant_to_project = {_norm_grant(g): pr for pr in roster.projects for g in pr.grant_ids}
 
     for r in records:
         ids = r.get("_author_ids") or [None] * len(r["authors"])
         for a, oa_id in zip(r["authors"], ids):
-            a["person"] = a.get("person") or by_orcid.get(a.get("orcid")) or by_oa.get(oa_id)
+            a["person"] = a.get("person") or by_orcid.get(a.get("orcid")) or by_oa.get(oa_id) or by_oa.get(a.get("openalex"))
+            if not a["person"]:
+                a["person"] = next((p.id for p in roster.people if same_name(a["name"], p.name)), None)
+
+        for pid in r.get("_claimed", []):
+            if any(a.get("person") == pid for a in r["authors"]):
+                continue
+            name = by_id[pid].name
+            cand = [a for a in r["authors"] if not a.get("person") and same_name(a["name"], name)]
+            if cand:
+                cand[0]["person"] = pid
+            else:
+                print(f"  ! {r.get('doi') or r['title'][:50]}: claimed in ORCID by {pid} but no author matches (use overrides.authors)", file=sys.stderr)
 
         projects = set(r.get("projects", []))
         for g in r.get("_grants", []):
@@ -70,7 +82,6 @@ def link(records: list[dict], roster: Roster, author_map: dict[str, str]) -> Non
                 projects.add(pr.id)
         r["projects"] = sorted(projects)
 
-        # Líneas: heredadas de los proyectos + coincidencia de palabras clave
         lines = set(r.get("lines", []))
         proj_by_id = {p.id: p for p in roster.projects}
         for pid in r["projects"]:
@@ -88,7 +99,7 @@ def _norm_grant(g: str) -> str:
 
 def _matches(r: dict, key: str) -> bool:
     key = str(key)
-    return key.lower() == (r.get("openalex") or "").lower() or strip_doi(key) == r.get("doi")
+    return key.lower() == (r.get("openalex") or "").lower() or strip_doi(key) == r.get("doi") or title_key(key) == title_key(r["title"])
 
 
 def apply_overrides(records: list[dict], ov: dict) -> list[dict]:
@@ -103,18 +114,66 @@ def apply_overrides(records: list[dict], ov: dict) -> list[dict]:
     for m in ov.get("manual") or []:
         rec = {"date": None, "venue": None, "publisher": None, "abstract": None, "doi": None, "openalex": None,
                "lines": [], "projects": [], "links": {}, "citations": 0, "openAccess": False, **m}
-        rec["authors"] = [{"orcid": None, "person": None, **a} for a in rec.get("authors", [])]
+        rec["authors"] = [{"orcid": None, "openalex": None, "researcherid": None, "person": None, **a} for a in rec.get("authors", [])]
         records.append(rec)
     return records
 
 
+def enrich_crossref(records: list[dict], crossref) -> int:
+    n = 0
+    for r in records:
+        if not r.get("doi") or all(r.get(k) for k in ("venue", "publisher", "abstract", "date")):
+            continue
+        work = crossref.get(r["doi"])
+        if not work:
+            continue
+        c = from_crossref(work)
+        changed = False
+        for k in ("venue", "publisher", "abstract", "date"):
+            if not r.get(k) and c.get(k):
+                r[k] = c[k]
+                changed = True
+        if r["type"] == "other" and c["type"] != "other":
+            r["type"], changed = c["type"], True
+        n += changed
+    return n
+
+
+def fill_author_ids(records: list[dict], roster: Roster, rid_lookup: Callable[[str], str | None]) -> None:
+    by_id = {p.id: p for p in roster.people}
+    by_orcid: dict[str, str | None] = {}
+    for r in records:
+        for a in r["authors"]:
+            p = by_id.get(a.get("person"))
+            if p:
+                a["orcid"] = a.get("orcid") or p.orcid
+                a["openalex"] = a.get("openalex") or p.openalex
+                a["researcherid"] = a.get("researcherid") or p.researcherid
+            if a.get("orcid") and not a.get("researcherid"):
+                if a["orcid"] not in by_orcid:
+                    by_orcid[a["orcid"]] = rid_lookup(a["orcid"])
+                a["researcherid"] = by_orcid[a["orcid"]]
+
+
+def _plain(text: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFKD", text.lower()) if not unicodedata.combining(c))
+
+
+def assign_scope(records: list[dict], national_patterns: list[str]) -> None:
+    patterns = [_plain(p) for p in national_patterns]
+    for r in records:
+        if r["type"] != "conference-paper":
+            r["scope"] = None
+        elif not r.get("scope"):
+            venue = _plain(r.get("venue") or "")
+            r["scope"] = "national" if any(re.search(rf"\b{re.escape(p)}\b", venue) for p in patterns) else "international"
+
+
 def keep_group_only(records: list[dict]) -> list[dict]:
-    """Descarta lo que no tenga al menos un autor del grupo (tras overrides)."""
     return [r for r in records if any(a.get("person") for a in r["authors"])]
 
 
 def assign_ids(records: list[dict]) -> None:
-    """Slug legible y estable: <año>-<primeras palabras del título>[-n]."""
     records.sort(key=lambda r: (r.get("doi") or r.get("openalex") or r["title"]))
     seen: Counter[str] = Counter()
     for r in records:

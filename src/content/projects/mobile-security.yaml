@@ -1,8 +1,6 @@
 # Fuente: https://produccioncientifica.ugr.es/proyectos/263197/detalle
-# Título oficial en español; el inglés es traducción → revisar.
 # TODO: summary / description (el portal no trae resumen). Líneas asignadas por el título → confirmar.
 title:
-  en: Dynamic security management of mobile devices
   es: Gestión dinámica de seguridad de dispositivos móviles
 type: research
 code: TIN2017-83494-R
@@ -13,7 +11,9 @@ lines:
 - intrusion-detection
 pi:
 - pedro-garcia-teodoro
+- jose-camacho-paez
 members:
+- noemi-marta-fuentes-garcia
 - gabriel-macia-fernandez
 - jose-antonio-gomez-hernandez
 - margarita-robles-carrillo

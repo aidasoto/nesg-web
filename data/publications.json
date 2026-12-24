@@ -1,31 +1,95 @@
 [
  {
-  "title": "Do LLMs Understand Network Traces? A Comparative Study of Reasoning over Raw and Filtered Traffic Data",
+  "title": "From Natural-Language Questions to Auditable Packet Evidence with an Agentic LLM",
   "year": 2026,
-  "date": "2026-11-17",
+  "date": "2026-12-15",
   "type": "preprint",
-  "venue": "arXiv (Cornell University)",
-  "publisher": "Cornell University",
-  "abstract": "The effective delivery and monitoring of ICT services rely heavily on network traffic analysis. However, interpreting complex packet captures remains a challenging task that requires substantial technical expertise. Large language models (LLMs) offer promising opportunities to automate network traffic in- vestigation, yet their reliability in packet-level field extraction and flow-level sequence reconstruction remains an open research question. This study proposes a reproducible, question-answering- based evaluation methodology to assess the capabilities of LLMs in network trace analysis. Using real-world benign traffic from the CICIDS2017 dataset, we evaluate multiple models against a human-generated ground truth, comparing their performance on raw textual traffic dumps and protocol-filtered representations. Model responses are assessed through an automated LLM- as-a-judge pipeline, validated against human evaluations. The results demonstrate that protocol filtering significantly reduces prompt overhead while improving answer accuracy by reducing incorrect responses. These findings highlight the importance of protocol-aware traffic filtering as an effective optimization for improving the efficiency and reliability of LLM-assisted network management.",
+  "venue": "arXiv",
+  "publisher": "arXiv",
+  "abstract": "Interpreting packet captures involves manually selecting protocol views, inspecting fields, and correlating packets, a process that becomes increasingly impractical as alert volumes grow. We present an on-premises agentic pipeline that translates natural-language analysis intents into actionable insights, grounded in auditable packet-level evidence. An analyst submits a query through a chat interface, where an agent orchestrator directs a locally hosted LLM to invoke Model Context Protocol (MCP) tools and follow a skill that specifies how to locate the capture and select relevant views. The tools apply predefined, protocol-specific Wireshark display filters, preventing the model from generating filters or accessing raw packet bytes, while the server independently logs every tool invocation, decoupled from the model's textual output. In an evaluation comprising five questions about an Nmap scan capture, the model selected the expected views in all cases, producing three correct answers, one partially correct answer, and one incorrect answer, with the errors attributable to reasoning rather than filtering. The code and evaluation questions are publicly available.",
   "authors": [
+   {
+    "name": "Carlota de la Vega-Soriano",
+    "orcid": "0009-0007-7530-2301",
+    "openalex": "A5162627312",
+    "researcherid": null,
+    "person": "carlota-de-la-vega-soriano"
+   },
    {
     "name": "Irene Gosálvez-White",
     "orcid": null,
-    "person": null
+    "openalex": "A5119904982",
+    "researcherid": null,
+    "person": "irene-gosalvez-white"
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
-   },
-   {
-    "name": "Carlota de la Vega-Soriano",
-    "orcid": null,
-    "person": null
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
+    "person": "pedro-garcia-teodoro"
+   }
+  ],
+  "doi": "10.48550/arxiv.2612.24427",
+  "openalex": "W7252603813",
+  "lines": [
+   "ethical-hacking",
+   "intrusion-detection"
+  ],
+  "projects": [
+   "intent-verification"
+  ],
+  "links": {
+   "doi": "https://doi.org/10.48550/arxiv.2612.24427",
+   "pdf": "https://arxiv.org/pdf/2612.24427"
+  },
+  "citations": 0,
+  "openAccess": true,
+  "scope": null,
+  "id": "2026-from-natural-language-questions-auditable-packet-evidence"
+ },
+ {
+  "title": "Do LLMs Understand Network Traces? A Comparative Study of Reasoning over Raw and Filtered Traffic Data",
+  "year": 2026,
+  "date": "2026-11-17",
+  "type": "preprint",
+  "venue": "arXiv",
+  "publisher": "arXiv",
+  "abstract": "The effective delivery and monitoring of ICT services rely heavily on network traffic analysis. However, interpreting complex packet captures remains a challenging task that requires substantial technical expertise. Large language models (LLMs) offer promising opportunities to automate network traffic investigation, yet their reliability in packet-level field extraction and flow-level sequence reconstruction remains an open research question. This study proposes a reproducible, question-answering- based evaluation methodology to assess the capabilities of LLMs in network trace analysis. Using real-world benign traffic from the CICIDS2017 dataset, we evaluate multiple models against a human-generated ground truth, comparing their performance on raw textual traffic dumps and protocol-filtered representations. Model responses are assessed through an automated LLM- as-a-judge pipeline, validated against human evaluations. The results demonstrate that protocol filtering significantly reduces prompt overhead while improving answer accuracy by reducing incorrect responses. These findings highlight the importance of protocol-aware traffic filtering as an effective optimization for improving the efficiency and reliability of LLM-assisted network management.",
+  "authors": [
+   {
+    "name": "Irene Gosálvez-White",
+    "orcid": null,
+    "openalex": "A5119904982",
+    "researcherid": null,
+    "person": "irene-gosalvez-white"
+   },
+   {
+    "name": "Roberto Magán‐Carrión",
+    "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
+    "person": "roberto-magan-carrion"
+   },
+   {
+    "name": "Carlota de la Vega-Soriano",
+    "orcid": "0009-0007-7530-2301",
+    "openalex": "A5162627312",
+    "researcherid": null,
+    "person": "carlota-de-la-vega-soriano"
+   },
+   {
+    "name": "Pedro García‐Teodoro",
+    "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -33,6 +97,7 @@
   "openalex": "W7236005730",
   "lines": [
    "data-processing",
+   "ethical-hacking",
    "intrusion-detection"
   ],
   "projects": [],
@@ -40,8 +105,9 @@
    "doi": "https://doi.org/10.48550/arxiv.2611.22575",
    "pdf": "https://arxiv.org/pdf/2611.22575"
   },
-  "citations": 0,
+  "citations": 1,
   "openAccess": true,
+  "scope": null,
   "id": "2026-do-llms-understand-network-traces-comparative-study"
  },
  {
@@ -56,11 +122,15 @@
    {
     "name": "Yousef Abuhamda",
     "orcid": "0009-0006-5945-1350",
+    "openalex": "A5120100046",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -70,10 +140,11 @@
   "projects": [],
   "links": {
    "doi": "https://doi.org/10.3390/app162211328",
-   "oa": "https://doi.org/10.3390/app162211328"
+   "pdf": "https://www.mdpi.com/2076-3417/16/22/11328/pdf"
   },
   "citations": 0,
   "openAccess": true,
+  "scope": null,
   "id": "2026-hateguard-real-platform-cyberbullying-detection"
  },
  {
@@ -88,29 +159,40 @@
    {
     "name": "Irene Gosálvez-White",
     "orcid": null,
-    "person": null
+    "openalex": "A5119904982",
+    "researcherid": null,
+    "person": "irene-gosalvez-white"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    }
   ],
   "doi": "10.1016/j.cose.2026.105237",
   "openalex": "W7164184580",
-  "lines": [],
-  "projects": [],
+  "lines": [
+   "intrusion-detection"
+  ],
+  "projects": [
+   "intent-verification"
+  ],
   "links": {
    "doi": "https://doi.org/10.1016/j.cose.2026.105237",
-   "oa": "https://doi.org/10.1016/j.cose.2026.105237"
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S016740482600413X/pdf"
   },
   "citations": 0,
   "openAccess": true,
+  "scope": null,
   "id": "2026-seal-integral-methodology-evaluating-security-agentic-llms"
  },
  {
@@ -125,11 +207,15 @@
    {
     "name": "Jovan Andrés Guillén-Mass",
     "orcid": "0009-0003-6269-3332",
+    "openalex": "A5148812306",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    }
   ],
@@ -145,6 +231,7 @@
   },
   "citations": 0,
   "openAccess": true,
+  "scope": null,
   "id": "2026-comparative-analysis-ics-cybersecurity-testbeds-using-purdue"
  },
  {
@@ -159,16 +246,22 @@
    {
     "name": "Rodolfo García-Peñas",
     "orcid": "0000-0001-8834-4630",
+    "openalex": "A5099097536",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -179,13 +272,16 @@
    "ethical-hacking",
    "intrusion-detection"
   ],
-  "projects": [],
+  "projects": [
+   "intent-verification"
+  ],
   "links": {
    "doi": "https://doi.org/10.1016/j.comnet.2026.112618",
-   "oa": "https://doi.org/10.1016/j.comnet.2026.112618"
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S1389128626006304/pdf"
   },
   "citations": 0,
   "openAccess": true,
+  "scope": null,
   "id": "2026-ibram-internet-background-radiation-analysis-methodology"
  },
  {
@@ -200,21 +296,29 @@
    {
     "name": "Felipe González-López",
     "orcid": "0009-0002-9475-3283",
-    "person": null
+    "openalex": "A5119188886",
+    "researcherid": null,
+    "person": "felipe-gonzalez-lopez"
    },
    {
     "name": "Francisco Javier Blanco-Jiménez",
     "orcid": null,
+    "openalex": "A5123587930",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Alberto Casares-Andres",
     "orcid": null,
+    "openalex": "A5085829743",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -228,6 +332,7 @@
   },
   "citations": 0,
   "openAccess": true,
+  "scope": null,
   "id": "2026-topic-guided-ai-cybercriminal-telegram-identification-classification"
  },
  {
@@ -242,16 +347,22 @@
    {
     "name": "Daniel Daukševič",
     "orcid": "0009-0007-8268-5830",
+    "openalex": "A5092347274",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Linas Laibinis",
     "orcid": "0000-0002-1200-0847",
+    "openalex": "A5013810800",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -264,7 +375,70 @@
   },
   "citations": 0,
   "openAccess": false,
+  "scope": "international",
   "id": "2026-towards-verified-security-formal-methods-llm-based"
+ },
+ {
+  "title": "IBR-UGR-UMU-2025.2: Dataset for the Evaluation of Internet Background Radiation.",
+  "year": 2026,
+  "date": "2026-04-24",
+  "type": "dataset",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "publisher": "European Organization for Nuclear Research",
+  "abstract": "This dataset was compiled by capturing Internet Background Radiation (IBR) traffic with a network telescope located at the University of Murcia (Spain). The telescope's aperture is 256 addresses (a /24 network, 155.54.96.0/24), and the capture period runs from 10 November 2025 at 00:00 to 30 March 2026 at 10:26. Traffic sent by ELSA (https://www.ccn-cert.cni.es/es/soluciones-seguridad/elsa.html), a scanning service operated by CCN-CERT, has been filtered out, as it is not considered IBR traffic. Packets were removed when their source address belonged to the list of ELSA scanner addresses published by CCN-CERT and their source port was 42104. An unmodified copy of the list used is included in this record (ELSA_direccionamientos.txt). After this filtering, the dataset contains 301,591,401 packets. The traffic is stored in 142 daily PCAP files, grouped into 22 weekly TGZ archives. Together they hold 23 GB of PCAP data, or 9.5 GB compressed. The packets keep their original content, including headers and payloads, with no additional filtering or anonymisation. An MD5 checksum is provided for each file so that users can verify the integrity of the downloaded data. This publication has been partially funded by MICIN/AEI/10.13039/501100011033 under grant PID2024-161902OB-I00, the Regional Ministry of University, Research and Innovation and the European Union under the Andalusia ERDF Program 2021-2027 under grant C-ING-300-UGR23. This publication is also part of the NetSEA-GPT project (C-ING-300-UGR23), co-funded by the Regional Ministry of University, Research and Innovation and by the European Union under the Andalusia ERDF Programme 2021-2027. This publication has also benefited from the use of the GaiaLab infrastructure, as well as the infrastructure deployed for the Gaia6G (TSI-064100-2023-0013) and CoCoNet (TSI-064100-2023-0013) projects as part of the UNICO 6G R&D programme, funded by NextGenerationEU. Data Privacy and Anonymization Disclaimer This dataset contains raw network telescope traffic and has not been anonymized. All captured traffic is unsolicited: it was directed at unused IP addresses that were not associated with any active host or service at the time of capture. No traffic was generated in response to any packet received. Source IP addresses present in the dataset may be spoofed and therefore may not reflect the true origin of the traffic. The dataset should not be used to attribute malicious activity to any specific individual or organization based solely on source IP addresses. Users of this dataset are responsible for ensuring that their use complies with applicable laws and regulations in their jurisdiction.",
+  "authors": [
+   {
+    "name": "Rodolfo García-Peñas",
+    "orcid": "0000-0001-8834-4630",
+    "openalex": "A5099097536",
+    "researcherid": null,
+    "person": null
+   },
+   {
+    "name": "Luis Bernal-Escobedo",
+    "orcid": "0000-0002-5903-960X",
+    "openalex": "A5061400888",
+    "researcherid": null,
+    "person": null
+   },
+   {
+    "name": "Rafael Alejandro Rodríguez-Gómez",
+    "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
+    "person": null
+   },
+   {
+    "name": "Gabriel Maciá‐Fernández",
+    "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
+    "person": "gabriel-macia-fernandez"
+   },
+   {
+    "name": "Antonio Skármeta",
+    "orcid": "0000-0002-5525-1259",
+    "openalex": "A5054299062",
+    "researcherid": "K-4537-2014",
+    "person": null
+   }
+  ],
+  "doi": "10.5281/zenodo.19715837",
+  "openalex": "W7246380020",
+  "lines": [
+   "cyberlaw",
+   "data-processing",
+   "intrusion-detection"
+  ],
+  "projects": [],
+  "links": {
+   "doi": "https://doi.org/10.5281/zenodo.19715837",
+   "oa": "https://doi.org/10.5281/zenodo.19715837"
+  },
+  "citations": 0,
+  "openAccess": true,
+  "scope": null,
+  "id": "2026-ibr-ugr-umu-2025-2-dataset-evaluation"
  },
  {
   "title": "IBR-UGR-UMU-2025.1: A New Dataset for the Evaluation of Internet Background Radiation.",
@@ -273,31 +447,41 @@
   "type": "dataset",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
   "publisher": "European Organization for Nuclear Research",
-  "abstract": "This dataset was compiled by capturing Internet Background Radiation (IBR) traffic using a network telescope located at the University of Murcia. The telescope's aperture is 256 addresses (a /24 network), and the capture period runs from 9 October 2025 at 12:31:08 to 9 November 2025 at 23:59:59.Traffic sent by the ELSA tool (https://www.ccn-cert.cni.es/es/soluciones-seguridad/elsa.html) has been filtered out, as it is not considered IBR traffic. Following this filtering process, the total volume of captured packets amounts to 68,413,603.To facilitate analysis, the traffic was divided into daily PCAP files, retaining the original content of the packets without performing any additional filtering or anonymisation. This publication is part of the NetSEA-GPT project (C-ING-300-UGR23), co-funded by the Regional Ministry of University, Research and Innovation and by the European Union under the Andalusia ERDF Programme 2021–2027. Data Privacy and Anonymization Disclaimer This dataset contains raw network telescope traffic and has not been anonymized. All captured traffic is unsolicited — it was directed at unused IP addresses that were not associated with any active host or service at the time of capture. No traffic was generated in response to any packet received. Source IP addresses present in the dataset may be spoofed and therefore may not reflect the true origin of the traffic. The dataset should not be used to attribute malicious activity to any specific individual or organization based solely on source IP addresses. Users of this dataset are responsible for ensuring that their use complies with applicable laws and regulations in their jurisdiction.",
+  "abstract": "This dataset was compiled by capturing Internet Background Radiation (IBR) traffic using a network telescope located at the University of Murcia. The telescope's aperture is 256 addresses (a /24 network), and the capture period runs from 9 October 2025 at 12:31:08 to 9 November 2025 at 23:59:59. Traffic sent by the ELSA tool (https://www.ccn-cert.cni.es/es/soluciones-seguridad/elsa.html) has been filtered out, as it is not considered IBR traffic. Following this filtering process, the total volume of captured packets amounts to 68,413,603. To facilitate analysis, the traffic was divided into daily PCAP files, retaining the original content of the packets without performing any additional filtering or anonymisation. This publication is part of the NetSEA-GPT project (C-ING-300-UGR23), co-funded by the Regional Ministry of University, Research and Innovation and by the European Union under the Andalusia ERDF Programme 2021–2027. Data Privacy and Anonymization Disclaimer This dataset contains raw network telescope traffic and has not been anonymized. All captured traffic is unsolicited — it was directed at unused IP addresses that were not associated with any active host or service at the time of capture. No traffic was generated in response to any packet received. Source IP addresses present in the dataset may be spoofed and therefore may not reflect the true origin of the traffic. The dataset should not be used to attribute malicious activity to any specific individual or organization based solely on source IP addresses. Users of this dataset are responsible for ensuring that their use complies with applicable laws and regulations in their jurisdiction.",
   "authors": [
    {
     "name": "Rodolfo García-Peñas",
     "orcid": "0000-0001-8834-4630",
+    "openalex": "A5099097536",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Luis Bernal-Escobedo",
     "orcid": "0000-0002-5903-960X",
+    "openalex": "A5061400888",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    },
    {
     "name": "Antonio Skármeta",
     "orcid": "0000-0002-5525-1259",
+    "openalex": "A5054299062",
+    "researcherid": "K-4537-2014",
     "person": null
    }
   ],
@@ -315,40 +499,8 @@
   },
   "citations": 1,
   "openAccess": true,
+  "scope": null,
   "id": "2026-ibr-ugr-umu-2025-1-new-dataset"
- },
- {
-  "title": "Laboratorios ciudadanos en bibliotecas: espacios para la innovación y participación",
-  "year": 2026,
-  "date": "2026-01-13",
-  "type": "journal-article",
-  "venue": "XIV Seminário Hispano-Brasileiro de Pesquisa em Informação, Documentação e Sociedade (SHB)",
-  "publisher": null,
-  "abstract": "Las bibliotecas públicas del siglo XXI han dejado atrás la imagen de centros dedicados al préstamo de libros para erigirse en nodos cívicos. Se han convertido en entidades de información, formación, cultura y ocio que, además, funcionan como “tercer espacio”, es decir, como lugares de encuentro caracterizados por el reconocimiento, el diálogo y la socialización de sus comunidades. Hoy dan un paso más, uno decisivo, y asumen el reto de transformarse en centros de creación colectiva capaces de dinamizar la innovación social, la interacción y la participación ciudadana. En ese horizonte se inscriben los “laboratorios ciudadanos”. Un laboratorio ciudadano es un instrumento que hace posible la intervención directa de la ciudadanía en su comunidad. Constituyen entornos abiertos, gratuitos e inclusivos, donde colaboran personas (o personas y entidades) con perfiles, saberes y experiencias diversos. Su objetivo es trabajar colaborativamente en un proyecto concreto, sea éste un problema, reto o interés común de tipo social, económico, cultural o medioambiental. Los laboratorios ciudadanos permiten a los vecinos y resto de agentes locales tener un papel activo en la intervención del territorio, y lo hace con una estructura de colaboración muy horizontal, donde el valor está en el aprendizaje, la experimentación y la creación comunitaria. La biblioteca pública, por su capilaridad territorial, su neutralidad y el alto grado de confianza que generan en la sociedad se convierte en el lugar idóneo para servir de cuna de proyectos de laboratorios ciudadanos. La investigación que aquí presentamos es una aproximación analítica a la incorporación de la práctica de laboratorios ciudadanos en bibliotecas públicas, con énfasis en su dimensión práctica y experiencial. A partir del estudio de diversos modelos existentes, se examina cómo estas iniciativas están siendo implementadas en distintos contextos, así como los desafíos y oportunidades que conllevan. El análisis se centra particularmente en el caso de los Laboratorios Bibliotecarios, una iniciativa impulsada por el Ministerio de Cultura de España que busca fomentar la innovación ciudadana desde el ámbito bibliotecario. Nuestros primeros hallazgos confirman que no existe una metodología única para la implantación de laboratorios ciudadanos en bibliotecas públicas. Sin embargo, se identifican patrones que permiten adaptar y replicar los modelos en función de las características y necesidades concretas de cada territorio. Asimismo, nuestra investigación analiza en qué medida estos laboratorios, y específicamente el programa mencionado, contribuyen a activar el capital social de las comunidades locales. En particular, se explora cómo estas plataformas facilitan la participación de distintos agentes del territorio —ciudadanía, colectivos, instituciones, personal bibliotecario— en la identificación y abordaje de problemas, retos e intereses comunes. Partimos de la hipótesis de que estas experiencias no sólo amplían las funciones tradicionales de la biblioteca pública, sino que la revalorizan como espacio de encuentro y co‑creación, así como centro de generación de tejido social. En última instancia, nuestro objetivo es medir el impacto de los laboratorios ciudadanos en la redefinición del papel de la biblioteca pública de nuestro tiempo y su fortalecimiento como infraestructura cívica clave para la democracia participativa y el desarrollo local.",
-  "authors": [
-   {
-    "name": "Cristina Barrios Martínez",
-    "orcid": "0000-0002-3274-1845",
-    "person": null
-   },
-   {
-    "name": "J.A. Gómez-Hernández",
-    "orcid": "0000-0002-8235-7366",
-    "person": "jose-antonio-gomez-hernandez"
-   }
-  ],
-  "doi": null,
-  "openalex": "W7219933236",
-  "lines": [
-   "cyberlaw"
-  ],
-  "projects": [],
-  "links": {
-   "oa": "https://shb.ibict.br/index.php/xiv-ed/article/view/182"
-  },
-  "citations": 0,
-  "openAccess": true,
-  "id": "2026-laboratorios-ciudadanos-bibliotecas-espacios-para-innovacion-participacion"
  },
  {
   "title": "RDBAlert: An AI-Driven Automated Tool for Effective Identification of Victims’ Personal Information in Ransomware Data Breaches",
@@ -362,21 +514,29 @@
    {
     "name": "Juan Manuel Tejada-Triviño",
     "orcid": null,
+    "openalex": "A5120262082",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Elvira Castillo-Fernández",
     "orcid": "0009-0005-0235-5213",
-    "person": null
+    "openalex": "A5092033673",
+    "researcherid": null,
+    "person": "elvira-castillo-fernandez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "J.A. Gómez-Hernández",
     "orcid": "0000-0002-8235-7366",
+    "openalex": "A5072244388",
+    "researcherid": null,
     "person": "jose-antonio-gomez-hernandez"
    }
   ],
@@ -393,6 +553,7 @@
   },
   "citations": 2,
   "openAccess": true,
+  "scope": null,
   "id": "2025-rdbalert-ai-driven-automated-tool-effective-identification"
  },
  {
@@ -407,11 +568,15 @@
    {
     "name": "Yousef Abuhamda",
     "orcid": "0009-0006-5945-1350",
+    "openalex": "A5120100046",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -425,6 +590,7 @@
   },
   "citations": 5,
   "openAccess": true,
+  "scope": null,
   "id": "2025-machine-learning-approaches-detecting-hate-driven-violence"
  },
  {
@@ -439,16 +605,22 @@
    {
     "name": "Rodolfo García-Peñas",
     "orcid": "0000-0001-8834-4630",
+    "openalex": "A5099097536",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -465,8 +637,9 @@
    "doi": "https://doi.org/10.1016/j.cose.2025.104693",
    "oa": "https://doi.org/10.1016/j.cose.2025.104693"
   },
-  "citations": 2,
+  "citations": 5,
   "openAccess": true,
+  "scope": null,
   "id": "2025-characterizing-internet-background-traffic-from-spain-based"
  },
  {
@@ -481,26 +654,36 @@
    {
     "name": "Irene Gosálvez-White",
     "orcid": null,
-    "person": null
+    "openalex": "A5119904982",
+    "researcherid": null,
+    "person": "irene-gosalvez-white"
    },
    {
     "name": "Nerea Rodríguez-Martín",
     "orcid": null,
+    "openalex": "A5119904983",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Nicolás Barajas-García",
     "orcid": null,
+    "openalex": "A5119904984",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Carmen Mena-Gallardo",
     "orcid": null,
+    "openalex": "A5119904985",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -515,8 +698,9 @@
    "doi": "https://doi.org/10.3390/s25196235",
    "pdf": "https://www.mdpi.com/1424-8220/25/19/6235/pdf?version=1759929881"
   },
-  "citations": 4,
+  "citations": 6,
   "openAccess": true,
+  "scope": null,
   "id": "2025-mediotwall-securing-smart-healthcare-environments-through-iot"
  },
  {
@@ -531,26 +715,36 @@
    {
     "name": "José Ramón Trillo",
     "orcid": "0000-0002-7998-5476",
+    "openalex": "A5027941425",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Felipe González-López",
     "orcid": "0009-0002-9475-3283",
-    "person": null
+    "openalex": "A5119188886",
+    "researcherid": null,
+    "person": "felipe-gonzalez-lopez"
    },
    {
     "name": "Juan Antonio Morente-Molinera",
     "orcid": "0000-0002-2729-6900",
+    "openalex": "A5006194875",
+    "researcherid": "F-2256-2016",
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Pablo García‐Sánchez",
     "orcid": "0000-0003-4644-2894",
+    "openalex": "A5035630810",
+    "researcherid": "G-2166-2010",
     "person": null
    }
   ],
@@ -568,6 +762,7 @@
   },
   "citations": 15,
   "openAccess": true,
+  "scope": null,
   "id": "2025-evaluation-explainable-interpretable-non-interpretable-algorithms-cyber"
  },
  {
@@ -582,6 +777,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -596,6 +793,7 @@
   },
   "citations": 0,
   "openAccess": false,
+  "scope": null,
   "id": "2025-artificial-intelligence-strategy-european-court-justice"
  },
  {
@@ -610,16 +808,22 @@
    {
     "name": "Santiago de Diego",
     "orcid": "0000-0002-8823-7509",
+    "openalex": "A5011819836",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Cristina Regueiro",
     "orcid": "0000-0002-6031-9449",
+    "openalex": "A5069944020",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -634,6 +838,7 @@
   },
   "citations": 3,
   "openAccess": false,
+  "scope": "international",
   "id": "2025-authentication-system-based-self-sovereign-identity-vehicle"
  },
  {
@@ -648,6 +853,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -662,6 +869,7 @@
   },
   "citations": 1,
   "openAccess": true,
+  "scope": null,
   "id": "2025-amenaza-uso-fuerza-traves-del-ciberespacio-un"
  },
  {
@@ -676,16 +884,22 @@
    {
     "name": "Rubén De la Torre Vico",
     "orcid": null,
+    "openalex": "A5114642235",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    }
   ],
@@ -704,6 +918,7 @@
   },
   "citations": 5,
   "openAccess": false,
+  "scope": "international",
   "id": "2024-exploring-use-llms-understand-network-traces"
  },
  {
@@ -718,6 +933,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -733,6 +950,7 @@
   },
   "citations": 37,
   "openAccess": true,
+  "scope": null,
   "id": "2024-gobernanza-inteligencia-artificial-contexto-parametros-generales"
  },
  {
@@ -747,16 +965,22 @@
    {
     "name": "Santiago de Diego",
     "orcid": "0000-0002-8823-7509",
+    "openalex": "A5011819836",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Cristina Regueiro",
     "orcid": "0000-0002-6031-9449",
+    "openalex": "A5069944020",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -766,24 +990,27 @@
   "projects": [],
   "links": {
    "doi": "https://doi.org/10.1016/j.comnet.2024.110629",
-   "oa": "https://doi.org/10.1016/j.comnet.2024.110629"
+   "pdf": "https://www.sciencedirect.com/science/article/pii/S1389128624004614/pdf"
   },
   "citations": 4,
   "openAccess": true,
+  "scope": null,
   "id": "2024-collaborative-credentials-internet-things"
  },
  {
   "title": "SÁNCHEZ COBALEDA, A., La regulación jurídica internacional de los bienes de doble uso, Marcial Pons, Madrid, 2023, 353 pp.",
   "year": 2024,
   "date": "2024-06-21",
-  "type": "other",
+  "type": "journal-article",
   "venue": "Revista Electrónica de Estudios Internacionales",
   "publisher": "Asociación Española de Profesores de Derecho Internacional y Relaciones Internacionales",
-  "abstract": "La monografía de la Dra.Sánchez Cobaleda destaca de modo sobresaliente en el panorama de la producción científica internacionalista por la originalidad de la temática, el planteamiento, la metodología, el análisis, el amplio y sólido apoyo documental y bibliográfico y los resultados -que constituyen una extraordinaria aportación al conocimiento del objeto de estudio-, así como por la rigurosidad, laboriosidad y claridad expositiva de la autora que se agradece, en particular, por tratarse de un tema que reviste un indudable interés y una creciente actualidad, pero sin perder -sino habiendo incrementado-su complejidad y dificultad como objeto de estudio.El objeto de estudio de esta monografía dista mucho de ser sencillo, accesible, cómodo o agradecido para el investigador.Obliga a realizar un esfuerzo de búsqueda, análisis, contraste y elaboración de los resultados que pocos otros ámbitos requieren y que, al final, conduce en mayor medida a la identificación de carencias, contradicciones, obstáculos y limitaciones para su correcta regulación que a la posibilidad de ofrecer soluciones para la misma sobre la base del enorme trabajo realizado en su investigación.Si, en general, el jurista ha de enfrentar enormes desafíos de distinto alcance y naturaleza para concluir satisfactoriamente su labor, en este caso, el mérito es considerablemente mayor por los motivos que es conveniente identificar a continuación para apreciar el valor de la obra reseñada.",
+  "abstract": null,
   "authors": [
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -799,6 +1026,7 @@
   },
   "citations": 0,
   "openAccess": true,
+  "scope": null,
   "id": "2024-sanchez-cobaleda-regulacion-juridica-internacional-los-bienes"
  },
  {
@@ -813,16 +1041,22 @@
    {
     "name": "Rodolfo García-Peñas",
     "orcid": "0000-0001-8834-4630",
+    "openalex": "A5099097536",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -839,8 +1073,9 @@
    "doi": "https://doi.org/10.1016/j.comnet.2024.110570",
    "oa": "https://doi.org/10.1016/j.comnet.2024.110570"
   },
-  "citations": 2,
+  "citations": 3,
   "openAccess": true,
+  "scope": null,
   "id": "2024-hodint-distributed-architecture-collection-analysis-internet-background"
  },
  {
@@ -855,6 +1090,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -870,8 +1107,9 @@
    "doi": "https://doi.org/10.1093/ijlit/eaae019",
    "pdf": "https://academic.oup.com/ijlit/article-pdf/doi/10.1093/ijlit/eaae019/59183064/eaae019.pdf"
   },
-  "citations": 77,
+  "citations": 87,
   "openAccess": true,
+  "scope": null,
   "id": "2024-digital-identity-approach-its-nature-concept-functionalities"
  },
  {
@@ -886,11 +1124,15 @@
    {
     "name": "José-Antonio Gómez-Hernández",
     "orcid": "0000-0003-4532-1142",
-    "person": null
+    "openalex": "A5054129265",
+    "researcherid": "M-9019-2019",
+    "person": "jose-antonio-gomez-hernandez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -905,8 +1147,9 @@
    "doi": "https://doi.org/10.3390/s24092679",
    "pdf": "https://www.mdpi.com/1424-8220/24/9/2679/pdf?version=1713881709"
   },
-  "citations": 14,
+  "citations": 15,
   "openAccess": true,
+  "scope": null,
   "id": "2024-lightweight-crypto-ransomware-detection-android-based-reactive"
  },
  {
@@ -921,21 +1164,29 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Daniel Urda",
     "orcid": "0000-0003-2662-798X",
+    "openalex": "A5037345774",
+    "researcherid": "B-2040-2017",
     "person": null
    },
    {
     "name": "Ignacio Díaz-Cano",
     "orcid": "0000-0002-5353-6760",
+    "openalex": "A5084785265",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Bernabè Dorronsoro",
     "orcid": "0000-0003-0481-790X",
+    "openalex": "A5061059522",
+    "researcherid": "D-5308-2011",
     "person": null
    }
   ],
@@ -956,6 +1207,7 @@
   },
   "citations": 0,
   "openAccess": true,
+  "scope": null,
   "id": "2024-evaluating-impact-different-feature-as-counter-data"
  },
  {
@@ -970,6 +1222,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -985,6 +1239,7 @@
   },
   "citations": 1,
   "openAccess": true,
+  "scope": null,
   "id": "2024-los-procesos-globalizacion-tecnificacion-desde-perspectiva-juridica"
  },
  {
@@ -999,21 +1254,29 @@
    {
     "name": "Joaquín Gaspar Medina-Arco",
     "orcid": "0009-0003-2018-015X",
+    "openalex": "A5092762497",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -1026,14 +1289,16 @@
   "projects": [
    "dd4nids",
    "ibr-darknet",
+   "retemetria-avanzada",
    "ssi-iot-credentials"
   ],
   "links": {
    "doi": "https://doi.org/10.3390/s24020479",
    "pdf": "https://www.mdpi.com/1424-8220/24/2/479/pdf?version=1705061423"
   },
-  "citations": 20,
+  "citations": 23,
   "openAccess": true,
+  "scope": null,
   "id": "2024-methodology-detection-contaminated-training-datasets-machine-learning"
  },
  {
@@ -1048,21 +1313,29 @@
    {
     "name": "J.A. Gómez-Hernández",
     "orcid": "0000-0002-8235-7366",
+    "openalex": "A5072244388",
+    "researcherid": null,
     "person": "jose-antonio-gomez-hernandez"
    },
    {
     "name": "Pedro García Teodoro",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-6766-1936",
+    "openalex": "A5108396032",
+    "researcherid": null,
+    "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    }
   ],
@@ -1077,8 +1350,9 @@
    "doi": "https://doi.org/10.3390/electronics12214494",
    "pdf": "https://www.mdpi.com/2079-9292/12/21/4494/pdf?version=1698827475"
   },
-  "citations": 45,
+  "citations": 50,
   "openAccess": true,
+  "scope": null,
   "id": "2023-crypto-ransomware-revision-state-art-advances-challenges"
  },
  {
@@ -1093,21 +1367,29 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Marta Fuentes García",
     "orcid": "0000-0002-7428-1277",
-    "person": null
+    "openalex": "A5047318060",
+    "researcherid": null,
+    "person": "noemi-marta-fuentes-garcia"
    },
    {
     "name": "Celia Fernández",
     "orcid": null,
+    "openalex": "A5098939070",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Patricia Maldonado-Mancilla",
     "orcid": null,
+    "openalex": "A5098939071",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -1122,6 +1404,7 @@
   },
   "citations": 1,
   "openAccess": false,
+  "scope": "international",
   "id": "2023-simagro-prototype-network-anomaly-detection-agrifood-iot"
  },
  {
@@ -1136,6 +1419,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -1149,8 +1434,9 @@
    "doi": "https://doi.org/10.18042/cepc/rdce.75.05",
    "pdf": "https://recyt.fecyt.es/index.php/RDCE/article/download/99042/73954"
   },
-  "citations": 11,
+  "citations": 12,
   "openAccess": true,
+  "scope": null,
   "id": "2023-articulacion-soberania-digital-marco-union-europea"
  },
  {
@@ -1165,16 +1451,22 @@
    {
     "name": "Joaquín Gaspar Medina-Arco",
     "orcid": "0009-0003-2018-015X",
+    "openalex": "A5092762497",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    }
   ],
@@ -1187,6 +1479,7 @@
   "projects": [
    "dd4nids",
    "ibr-darknet",
+   "retemetria-avanzada",
    "ssi-iot-credentials"
   ],
   "links": {
@@ -1194,6 +1487,7 @@
   },
   "citations": 6,
   "openAccess": false,
+  "scope": "international",
   "id": "2023-exploring-hidden-anomalies-ugr16-network-dataset-kitsune"
  },
  {
@@ -1208,6 +1502,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -1220,8 +1516,9 @@
   "links": {
    "doi": "https://doi.org/10.1007/978-3-031-40516-7_10"
   },
-  "citations": 7,
+  "citations": 8,
   "openAccess": false,
+  "scope": "international",
   "id": "2023-european-union-strategy-cybersecurity"
  },
  {
@@ -1230,12 +1527,14 @@
   "date": "2023-08-20",
   "type": "journal-article",
   "venue": "Journal of Digital Technologies and Law",
-  "publisher": null,
+  "publisher": "Kazan Innovative University named after V. G. Timiryasov",
   "abstract": "Objective: the aim of this paper is to analyze the relationship between sovereignty and digital sovereignty in order to determine whether they are linked or autonomous concepts and in which cases and to what extent there is or is not a connection between the two categories. Methods: the methodology is based on the analysis of international, European and national practice and scientific discourse, taking into account sovereignty and digital sovereignty from a threefold perspective: contextual, conceptual and functional. Results: 1) analysis of the correlation between sovereignty and digital sovereignty showed that both are related concepts; 2) important consequences that digital sovereignty has in the case of States and the European Union are defined: a) there is a substantial difference between sovereignty and digital sovereignty because the former is only applied to States, while the latter is also used in reference to the EU; b) digital sovereignty is not necessarily a consequence or an extension of sovereignty; c) while in the case of States, digital sovereignty is justified as a safeguard of traditional sovereignty, in case of European Union its function must necessarily be different, since the European Union lacks sovereignty. Scientific novelty: the analysis of this relationship provides an objective scientific premise for a comprehensive understanding of the idea of digital sovereignty. From the perspective of the context where they operate, as well as their concept and functions, sovereignty and digital sovereignty seem to be autonomous and, in some cases, complementary categories. Practical significance: the dual functionality of digital sovereignty as a concept attached to national sovereignty and as an autonomous concept helps to explain the use of this category in the case of states and in the case of an organization such as the European Union, as well as the differences in its scope and meaning in each scenario.",
   "authors": [
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -1252,9 +1551,91 @@
    "doi": "https://doi.org/10.21202/jdtl.2023.29",
    "pdf": "https://www.lawjournal.digital/jour/article/download/236/53"
   },
-  "citations": 52,
+  "citations": 55,
   "openAccess": true,
+  "scope": null,
   "id": "2023-sovereignty-vs-digital-sovereignty"
+ },
+ {
+  "title": "El Marco Europeo de Identidad Digital: análisis del enfoque coordinado a través del Toolbox de la UE",
+  "year": 2023,
+  "date": "2023-06-25",
+  "type": "book-chapter",
+  "venue": "Actas de las VIII Jornadas Nacionales de Investigación en Ciberseguridad",
+  "publisher": null,
+  "abstract": null,
+  "authors": [
+   {
+    "name": "Margarita Robles Carrillo",
+    "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
+    "person": "margarita-robles-carrillo"
+   }
+  ],
+  "doi": null,
+  "openalex": null,
+  "lines": [],
+  "projects": [],
+  "links": {},
+  "citations": 0,
+  "openAccess": false,
+  "scope": null,
+  "id": "2023-marco-europeo-identidad-digital-analisis-del-enfoque"
+ },
+ {
+  "title": "Análisis de la Directiva (UE) 2022/2555 sobre las medidas para garantizar un elevado nivel común de ciberseguridad en la Unión Europea (NIS 2)",
+  "year": 2023,
+  "date": "2023-06-25",
+  "type": "book-chapter",
+  "venue": "Actas de las VIII Jornadas Nacionales de Investigación en Ciberseguridad",
+  "publisher": null,
+  "abstract": null,
+  "authors": [
+   {
+    "name": "Margarita Robles Carrillo",
+    "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
+    "person": "margarita-robles-carrillo"
+   }
+  ],
+  "doi": null,
+  "openalex": null,
+  "lines": [],
+  "projects": [],
+  "links": {},
+  "citations": 0,
+  "openAccess": false,
+  "scope": null,
+  "id": "2023-analisis-directiva-ue-2022-2555-sobre-las"
+ },
+ {
+  "title": "European 5G Policy: Legal and Geopolitical Approach",
+  "year": 2022,
+  "date": "2022-12-05",
+  "type": "book-chapter",
+  "venue": "Digital Sovereignty: From Narrative to Policy",
+  "publisher": null,
+  "abstract": null,
+  "authors": [
+   {
+    "name": "Margarita Robles Carrillo",
+    "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
+    "person": "margarita-robles-carrillo"
+   }
+  ],
+  "doi": null,
+  "openalex": null,
+  "lines": [],
+  "projects": [],
+  "links": {},
+  "citations": 0,
+  "openAccess": false,
+  "scope": null,
+  "id": "2022-european-5g-policy-legal-geopolitical-approach"
  },
  {
   "title": "Seguridad internacional y conflictos armados en la era digital: la posición de Colombia",
@@ -1268,6 +1649,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -1280,6 +1663,7 @@
   },
   "citations": 0,
   "openAccess": false,
+  "scope": null,
   "id": "2022-seguridad-internacional-conflictos-armados-era-digital-posicion"
  },
  {
@@ -1294,21 +1678,29 @@
    {
     "name": "Francisco Álvarez-Terribas",
     "orcid": "0000-0001-8462-0175",
+    "openalex": "A5016915440",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Antonio Miguel Mora",
     "orcid": "0000-0003-1603-9105",
+    "openalex": "A5067599928",
+    "researcherid": "M-1127-2014",
     "person": null
    }
   ],
@@ -1318,6 +1710,7 @@
    "intrusion-detection"
   ],
   "projects": [
+   "retemetria-avanzada",
    "ssi-iot-credentials"
   ],
   "links": {
@@ -1325,6 +1718,7 @@
   },
   "citations": 3,
   "openAccess": false,
+  "scope": "international",
   "id": "2022-deep-learning-based-approach-mimicking-network-topologies"
  },
  {
@@ -1339,6 +1733,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -1353,6 +1749,7 @@
   },
   "citations": 3,
   "openAccess": false,
+  "scope": null,
   "id": "2022-digital-platforms-challenge-states"
  },
  {
@@ -1367,11 +1764,15 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -1390,6 +1791,7 @@
   },
   "citations": 24,
   "openAccess": true,
+  "scope": null,
   "id": "2022-ransomware-interdisciplinary-technical-legal-approach"
  },
  {
@@ -1404,16 +1806,22 @@
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "J.A. Gómez-Hernández",
     "orcid": "0000-0002-8235-7366",
+    "openalex": "A5072244388",
+    "researcherid": null,
     "person": "jose-antonio-gomez-hernandez"
    },
    {
     "name": "Alberto Abellán-Galera",
     "orcid": "0000-0002-4495-4768",
+    "openalex": "A5067468827",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -1430,8 +1838,9 @@
    "doi": "https://doi.org/10.1016/j.cose.2022.102845",
    "pdf": "https://www.sciencedirect.com/science/article/pii/S0167404822002395/pdf"
   },
-  "citations": 21,
+  "citations": 24,
   "openAccess": true,
+  "scope": null,
   "id": "2022-multi-labeling-complex-multi-behavioral-malware-samples"
  },
  {
@@ -1446,16 +1855,22 @@
    {
     "name": "Emilio Figueras-Martín",
     "orcid": "0000-0003-1603-1189",
+    "openalex": "A5015277579",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Juan Boubeta-Puig",
     "orcid": "0000-0002-8989-7509",
+    "openalex": "A5075060718",
+    "researcherid": "L-9429-2014",
     "person": null
    }
   ],
@@ -1475,6 +1890,7 @@
   },
   "citations": 17,
   "openAccess": true,
+  "scope": null,
   "id": "2022-drawing-web-structure-content-analysis-beyond-tor"
  },
  {
@@ -1489,21 +1905,29 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Daniel Urda",
     "orcid": "0000-0003-2662-798X",
+    "openalex": "A5037345774",
+    "researcherid": "B-2040-2017",
     "person": null
    },
    {
     "name": "Ignacio Díaz-Cano",
     "orcid": "0000-0002-5353-6760",
+    "openalex": "A5084785265",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Bernabè Dorronsoro",
     "orcid": "0000-0003-0481-790X",
+    "openalex": "A5061059522",
+    "researcherid": "D-5308-2011",
     "person": null
    }
   ],
@@ -1519,8 +1943,9 @@
    "doi": "https://doi.org/10.1109/tetc.2022.3178283",
    "oa": "https://rodin.uca.es/bitstream/10498/29682/1/2023_0141.pdf"
   },
-  "citations": 23,
+  "citations": 25,
   "openAccess": true,
+  "scope": null,
   "id": "2022-improving-reliability-network-intrusion-detection-systems-through"
  },
  {
@@ -1535,26 +1960,36 @@
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "J.A. Gómez-Hernández",
     "orcid": "0000-0002-8235-7366",
+    "openalex": "A5072244388",
+    "researcherid": null,
     "person": "jose-antonio-gomez-hernandez"
    },
    {
     "name": "V.J. López-Marín",
     "orcid": null,
+    "openalex": "A5087492902",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -1571,8 +2006,9 @@
    "doi": "https://doi.org/10.1016/j.comnet.2022.109068",
    "oa": "https://digibug.ugr.es/bitstream/10481/90282/4/sadac.pdf"
   },
-  "citations": 77,
+  "citations": 81,
   "openAccess": true,
+  "scope": null,
   "id": "2022-novel-zero-trust-network-access-control-scheme"
  },
  {
@@ -1587,21 +2023,29 @@
    {
     "name": "Fernando Pérez-Bueno",
     "orcid": "0000-0002-7404-794X",
+    "openalex": "A5001343843",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Luz García",
     "orcid": "0000-0001-5904-5412",
+    "openalex": "A5013746163",
+    "researcherid": "D-2512-2012",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Rafael Molina",
     "orcid": "0000-0003-4694-8588",
+    "openalex": "A5023830568",
+    "researcherid": "B-1849-2012",
     "person": null
    }
   ],
@@ -1617,8 +2061,9 @@
    "doi": "https://doi.org/10.1109/tnet.2021.3138536",
    "oa": "https://hdl.handle.net/10481/99755"
   },
-  "citations": 20,
+  "citations": 22,
   "openAccess": true,
+  "scope": null,
   "id": "2022-leveraging-probabilistic-pca-model-understand-multivariate-statistical"
  },
  {
@@ -1627,32 +2072,42 @@
   "date": "2022-01-01",
   "type": "conference-paper",
   "venue": "International Conference on Security and Cryptography",
-  "publisher": null,
+  "publisher": "SCITEPRESS - Science and Technology Publications",
   "abstract": "Industry 4.0 is set to modernize industrial processes as we know them today. This modernization goes hand in hand with the digitalization of industry and the need to digitally identify the different devices involved in the manufacturing process. Verifiable credentials and Decentralized Identifiers, which are part of the self-sovereign identity (SSI) concept, allow decentralized identification and characterization of the devices (commonly IIoT devices) that make up Industry 4.0. However, some use cases in the Industry 4.0 cannot be modelled with standard SSI schemes. Despite the fact that delegated credentials have been defined in the W3C standard for verifiable credentials, current technologies present some important limitations that make them non-implementable. This paper analyses these limitations in the context of the problem of building delegated credentials for the Industry 4.0, and proposes an alternative based on an Hyperledger Aries RFC, bypassing these limitations. Finally, some implementation tests have been conducted in order to demonstrate that the Aries RFC does not add extra complexity in terms of performance to the normal SSI flow.",
   "authors": [
    {
     "name": "Santiago de Diego",
     "orcid": "0000-0002-8823-7509",
+    "openalex": "A5011819836",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Óscar Lage",
     "orcid": "0000-0003-1168-1932",
+    "openalex": "A5069830536",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Cristina Regueiro",
     "orcid": "0000-0002-6031-9449",
+    "openalex": "A5069944020",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Sergio Anguita",
     "orcid": "0000-0001-5517-7645",
+    "openalex": "A5056053634",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -1666,6 +2121,7 @@
   },
   "citations": 2,
   "openAccess": true,
+  "scope": "international",
   "id": "2022-bypassing-current-limitations-implementing-credential-delegation-industry"
  },
  {
@@ -1680,21 +2136,29 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Daniel Urda",
     "orcid": "0000-0003-2662-798X",
+    "openalex": "A5037345774",
+    "researcherid": "B-2040-2017",
     "person": null
    },
    {
     "name": "Ignacio Díaz-Cano",
     "orcid": "0000-0002-5353-6760",
+    "openalex": "A5084785265",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Bernabè Dorronsoro",
     "orcid": "0000-0003-0481-790X",
+    "openalex": "A5061059522",
+    "researcherid": "D-5308-2011",
     "person": null
    }
   ],
@@ -1710,6 +2174,7 @@
   },
   "citations": 4,
   "openAccess": false,
+  "scope": "international",
   "id": "2021-assessing-impact-batch-based-data-aggregation-techniques"
  },
  {
@@ -1719,21 +2184,27 @@
   "type": "journal-article",
   "venue": "IET Information Security",
   "publisher": "Institution of Engineering and Technology",
-  "abstract": "After several years, crypto‐ransomware attacks still constitute a principal threat for individuals and organisations worldwide. Despite the fact that a number of solutions are deployed to fight against this plague, one main challenge is that of early reaction, as merely detecting its occurrence can be useless to avoid the pernicious effects of the malware. With this aim, the authors introduced in a previous work a novel anti‐ransomware tool for Unix platforms named R‐Locker . The proposal is supported on a honeyfile‐based approach, where ‘infinite’ trap files are disseminated around the target filesystem for early detection and to effectively block the ransomware action. The authors extend here the tool with three main new contributions. First, R‐Locker is migrated to Windows platforms, where specific differences exist regarding FIFO handling. Second, the global management of the honeyfiles around the target filesystem is now improved to maximise protection. Finally, blocking suspicious ransomware is (semi)automated through the dynamic use of white‐/black‐lists. As in the original work for Unix systems, the new Windows version of R‐Locker shows high effectivity and efficiency in thwarting ransomware action.",
+  "abstract": "After several years, crypto‐ransomware attacks still constitute a principal threat for individuals and organisations worldwide. Despite the fact that a number of solutions are deployed to fight against this plague, one main challenge is that of early reaction, as merely detecting its occurrence can be useless to avoid the pernicious effects of the malware. With this aim, the authors introduced in a previous work a novel anti‐ransomware tool for Unix platforms named R‐Locker. The proposal is supported on a honeyfile‐based approach, where ‘infinite’ trap files are disseminated around the target filesystem for early detection and to effectively block the ransomware action. The authors extend here the tool with three main new contributions. First, R‐Locker is migrated to Windows platforms, where specific differences exist regarding FIFO handling. Second, the global management of the honeyfiles around the target filesystem is now improved to maximise protection. Finally, blocking suspicious ransomware is (semi)automated through the dynamic use of white‐/black‐lists. As in the original work for Unix systems, the new Windows version of R‐Locker shows high effectivity and efficiency in thwarting ransomware action.",
   "authors": [
    {
     "name": "J.A. Gómez-Hernández",
     "orcid": "0000-0002-8235-7366",
+    "openalex": "A5072244388",
+    "researcherid": null,
     "person": "jose-antonio-gomez-hernandez"
    },
    {
     "name": "Raúl Sánchez-Fernández",
     "orcid": null,
+    "openalex": "A5067739577",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -1750,8 +2221,9 @@
    "doi": "https://doi.org/10.1049/ise2.12042",
    "pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1049/ise2.12042"
   },
-  "citations": 36,
+  "citations": 35,
   "openAccess": true,
+  "scope": null,
   "id": "2021-inhibiting-cryptoransomware-windows-platforms-through-honeyfilebased-approach"
  },
  {
@@ -1766,6 +2238,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -1779,8 +2253,9 @@
    "doi": "https://doi.org/10.1016/j.telpol.2021.102216",
    "pdf": "https://www.sciencedirect.com/science/article/pii/S0308596121001208/pdf"
   },
-  "citations": 41,
+  "citations": 44,
   "openAccess": true,
+  "scope": null,
   "id": "2021-european-union-policy-5g-context-scope-limits"
  },
  {
@@ -1789,22 +2264,28 @@
   "date": "2021-06-23",
   "type": "conference-paper",
   "venue": "Iberian Conference on Information Systems and Technologies (CISTI)",
-  "publisher": null,
+  "publisher": "IEEE",
   "abstract": "Today we live in a hyper-connected world, where a large amount of applications and services are supported by ad hoc networks. They have a decentralized management, are flexible and versatile but their characteristics are in turn their main weaknesses. This work introduces a preliminary analysis of the evolution, trends and the state of the art in the context of the security in ad hoc networks. To this end, two different methodologies are applied: a bibliometric analysis and a Systematic Literature Review. Results show that security in MANETs and VANETs are still an appealing research field. In addition, we realized that there is no clear separation of solutions by line of defense. This is because they are sometimes misclassified by the authors or simply there is no line of defense that totally fit well with the proposed solution. Because of that, new taxonomies including novel definitions of lines of defense are needed. In this work, we propose the use of tolerant or survivable solutions which are the ones that preserve critical system or network services in presence of fault, malfunctions or attacks.",
   "authors": [
    {
     "name": "Juan-Antonio Rodriguez-Baeza",
     "orcid": null,
+    "openalex": "A5042452453",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Patricia Ruiz",
     "orcid": "0000-0001-5891-0646",
+    "openalex": "A5000488528",
+    "researcherid": "G-1075-2016",
     "person": null
    }
   ],
@@ -1817,8 +2298,9 @@
   "links": {
    "doi": "https://doi.org/10.23919/cisti52073.2021.9476278"
   },
-  "citations": 1,
+  "citations": 2,
   "openAccess": false,
+  "scope": "international",
   "id": "2021-advances-security-ad-hoc-networks-preliminary-analysis"
  },
  {
@@ -1831,33 +2313,45 @@
   "abstract": "Security detection procedures rely on a previous monitoring process aimed to gather specific operational information regarding the target system. For this purpose, a specific monitoring app named AMon has been developed by authors, which is a JAVA tool oriented to multidimensional device data gathering in Android environments. It collects disparate sources of information, from applications and permissions to network related activities, which allows capturing the user behavior over time.",
   "authors": [
    {
-    "name": "J.A. Gómez-Hernández",
-    "orcid": "0000-0002-8235-7366",
+    "name": "José-Antonio Gómez-Hernández",
+    "orcid": "0000-0003-4532-1142",
+    "openalex": "A5054129265",
+    "researcherid": "M-9019-2019",
     "person": "jose-antonio-gomez-hernandez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Juan Antonio Holgado-Terriza",
     "orcid": "0000-0002-8031-1276",
+    "openalex": "A5002261290",
+    "researcherid": "D-9995-2012",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "J.M. Noguera-Comino",
     "orcid": null,
+    "openalex": "A5045049918",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -1873,6 +2367,7 @@
   },
   "citations": 1,
   "openAccess": false,
+  "scope": "international",
   "id": "2021-monitoring-android-communications-security"
  },
  {
@@ -1887,21 +2382,29 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Alberto Abellán-Galera",
     "orcid": "0000-0002-4495-4768",
+    "openalex": "A5067468827",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -1919,6 +2422,7 @@
   },
   "citations": 18,
   "openAccess": true,
+  "scope": null,
   "id": "2021-unveiling-i2p-web-structure-connectivity-analysis"
  },
  {
@@ -1931,33 +2435,45 @@
   "abstract": "This work introduces a novel Android monitoring app named AMon. It is aimed at collecting device related information from several sources: communications, /proc filesystem, applications and device usage. The information is dynamically gathered over time and its execution does not require to get special privileges or to be system root. In order to assess AMon capabilities, we have used it as the acquisition module of a subsequent security incident detection process. The results obtained show a good performance in terms of battery consumption, CPU and RAM usage, as well as overall system overhead. In order to contribute to the community, AMon is available at a public repository for free use and improvement.",
   "authors": [
    {
-    "name": "J.A. Gómez-Hernández",
-    "orcid": "0000-0002-8235-7366",
+    "name": "José-Antonio Gómez-Hernández",
+    "orcid": "0000-0003-4532-1142",
+    "openalex": "A5054129265",
+    "researcherid": "M-9019-2019",
     "person": "jose-antonio-gomez-hernandez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Juan Antonio Holgado-Terriza",
     "orcid": "0000-0002-8031-1276",
+    "openalex": "A5002261290",
+    "researcherid": "D-9995-2012",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -1973,179 +2489,84 @@
   },
   "citations": 2,
   "openAccess": false,
+  "scope": "international",
   "id": "2021-amon-monitoring-multidimensional-feature-application-secure-android"
  },
  {
-  "title": "Curso Experto en seguridad y defensa (E.S.D. Nivel II)",
+  "title": "Seguridad en Redes 5G: la acción de la Unión Europea",
   "year": 2021,
   "date": "2021-04-16",
-  "type": "journal-article",
-  "venue": null,
+  "type": "book-chapter",
+  "venue": "Actas de las XVI RECSI",
   "publisher": null,
-  "abstract": "El curso se plantea el desarrollo y exposición de la cultura de seguridad y defensa.\\r\\nLos objetivos del curso son:\\r\\nAdquirir conocimientos sobre cultura de seguridad y defensa, relacionados con estrategias de seguridad en España, y de defensa. \\r\\nDar una panorámica a los participantes, tanto histórica como presente y futura de la educación y defensa.",
+  "abstract": null,
   "authors": [
-   {
-    "name": "Info Intecca",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Buenaventura Salcedo Santos-Olmo",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Jos Fuentes",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Zakaria Sajir",
-    "orcid": "0000-0003-4980-7131",
-    "person": null
-   },
-   {
-    "name": "Pablo Antonio Fernández Sánchez",
-    "orcid": "0000-0002-9614-9760",
-    "person": null
-   },
-   {
-    "name": "Jose Antonio Lorente Costa",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Pedro Baños Bajo",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Jose Luis Valle Maria",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Georgina Higueras y Rumbao",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Carlos Seisdedos Semulue",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Guadalupe Rivera González",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "José Luis López Novo",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Jose Antonio Varela Gonzalez",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Rafael Ruiz Andrés",
-    "orcid": "0000-0002-9667-3052",
-    "person": null
-   },
-   {
-    "name": "Raul Gabriel Sanchez Gomez",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Tomeu Verga",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Francisco Rodríguez",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Marian Caracuel Raya",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Fernando Acero Martín",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Juan Del Hierro Rodrigo",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Fernando Garcia Sanchez",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Pilar Ragel",
-    "orcid": null,
-    "person": null
-   },
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
-   },
-   {
-    "name": "Luis Fernando Hernandez Garcia",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Mariana Saenz NuñO",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Esteban Villarejo",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Carlos Diaz Hernandez",
-    "orcid": null,
-    "person": null
    }
   ],
   "doi": null,
-  "openalex": "W3045505346",
+  "openalex": null,
   "lines": [],
   "projects": [],
   "links": {},
   "citations": 0,
   "openAccess": false,
-  "id": "2021-curso-experto-seguridad-defensa-e-s-d"
+  "scope": null,
+  "id": "2021-seguridad-redes-5g-accion-union-europea"
+ },
+ {
+  "title": "Email Spoofing: un enfoque técnico-jurídico",
+  "year": 2021,
+  "date": "2021-04-16",
+  "type": "book-chapter",
+  "venue": "Actas de la XVI RECSI",
+  "publisher": null,
+  "abstract": null,
+  "authors": [
+   {
+    "name": "Margarita Robles Carrillo",
+    "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
+    "person": "margarita-robles-carrillo"
+   }
+  ],
+  "doi": null,
+  "openalex": null,
+  "lines": [],
+  "projects": [],
+  "links": {},
+  "citations": 0,
+  "openAccess": false,
+  "scope": null,
+  "id": "2021-email-spoofing-un-enfoque-tecnico-juridico"
  },
  {
   "title": "ÉTICA Y DERECHO EN LA REVOLUCIÓN DIGITAL",
   "year": 2021,
   "date": "2021-03-24",
   "type": "journal-article",
-  "venue": "Revista Diecisiete Investigación Interdisciplinar para los Objetivos de Desarrollo Sostenible",
-  "publisher": null,
+  "venue": "Revista Diecisiete: Investigación Interdisciplinar para los Objetivos de Desarrollo Sostenible",
+  "publisher": "Fundacion Accion Contra El Hambre",
   "abstract": "La digitalización y sus tecnologías asociadas, como la IA y la ciencia de datos masivos, incorporan una moralidad —aunque solo sea por su enorme poder transformador— de la que tenemos que hacernos cargo (responsabilizarnos) por las vías de la ética y del derecho. Ética y Derecho son dos instrumentos diferentes pero altamente Interdependientes para abordar los bienes y deberes en torno a la digitalización y sus muchas oportunidades —por ejemplo para la consecución de los Objetivos de Desarrollo Sostenible— y, a la vez, los enormes desafíos que se plantean para la propia identidad y relaciones humanas, los derechos y la política.",
   "authors": [
    {
     "name": "Txetxu Ausín",
     "orcid": "0000-0003-2098-5540",
+    "openalex": "A5062919453",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -2160,8 +2581,9 @@
    "doi": "https://doi.org/10.36852/2695-4427_2021_04.00",
    "pdf": "https://plataforma2030.org/images/R17/4/N4_Panorama_MRobles.pdf"
   },
-  "citations": 4,
+  "citations": 3,
   "openAccess": true,
+  "scope": null,
   "id": "2021-etica-derecho-revolucion-digital"
  },
  {
@@ -2176,21 +2598,29 @@
    {
     "name": "Sail Soufiane",
     "orcid": null,
+    "openalex": "A5018947553",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Inmaculada Medina‐Bulo",
     "orcid": "0000-0002-7543-2671",
+    "openalex": "A5045420880",
+    "researcherid": "L-5523-2014",
     "person": null
    },
    {
     "name": "Halima Bouden",
     "orcid": null,
+    "openalex": "A5086624847",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -2205,9 +2635,37 @@
   "links": {
    "doi": "https://doi.org/10.1016/j.jisa.2021.102785"
   },
-  "citations": 10,
+  "citations": 9,
   "openAccess": false,
+  "scope": null,
   "id": "2021-preserving-authentication-availability-security-services-through-multivariate"
+ },
+ {
+  "title": "Ciberdefensa y Ciberguerra",
+  "year": 2021,
+  "date": "2021-01-29",
+  "type": "book-chapter",
+  "venue": "Ciberseguridad",
+  "publisher": null,
+  "abstract": null,
+  "authors": [
+   {
+    "name": "Margarita Robles Carrillo",
+    "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
+    "person": "margarita-robles-carrillo"
+   }
+  ],
+  "doi": null,
+  "openalex": null,
+  "lines": [],
+  "projects": [],
+  "links": {},
+  "citations": 0,
+  "openAccess": false,
+  "scope": null,
+  "id": "2021-ciberdefensa-ciberguerra"
  },
  {
   "title": "Un resumen de: Present and future of network security monitoring",
@@ -2221,16 +2679,22 @@
    {
     "name": "Marta Fuentes García",
     "orcid": "0000-0002-7428-1277",
-    "person": null
+    "openalex": "A5047318060",
+    "researcherid": null,
+    "person": "noemi-marta-fuentes-garcia"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -2242,10 +2706,11 @@
   "projects": [],
   "links": {
    "doi": "https://doi.org/10.18239/jornadas_2021.34.14",
-   "pdf": "https://doi.org/10.18239/jornadas_2021.34.14"
+   "oa": "https://doi.org/10.18239/jornadas_2021.34.14"
   },
   "citations": 1,
   "openAccess": true,
+  "scope": null,
   "id": "2021-un-resumen-present-future-network-security-monitoring"
  },
  {
@@ -2260,16 +2725,22 @@
    {
     "name": "Marta Fuentes García",
     "orcid": "0000-0002-7428-1277",
-    "person": null
+    "openalex": "A5047318060",
+    "researcherid": null,
+    "person": "noemi-marta-fuentes-garcia"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -2285,8 +2756,9 @@
    "doi": "https://doi.org/10.1109/access.2021.3067106",
    "pdf": "https://ieeexplore.ieee.org/ielx7/6287639/9312710/09381201.pdf"
   },
-  "citations": 62,
+  "citations": 72,
   "openAccess": true,
+  "scope": null,
   "id": "2021-present-future-network-security-monitoring"
  },
  {
@@ -2301,16 +2773,22 @@
    {
     "name": "Santiago de Diego",
     "orcid": "0000-0002-8823-7509",
+    "openalex": "A5011819836",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Cristina Regueiro",
     "orcid": "0000-0002-6031-9449",
+    "openalex": "A5069944020",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -2320,10 +2798,11 @@
   "projects": [],
   "links": {
    "doi": "https://doi.org/10.18239/jornadas_2021.34.48",
-   "pdf": "https://doi.org/10.18239/jornadas_2021.34.48"
+   "oa": "https://doi.org/10.18239/jornadas_2021.34.48"
   },
   "citations": 0,
   "openAccess": true,
+  "scope": null,
   "id": "2021-iot-as-service-definicion-retos-tecnologicos"
  },
  {
@@ -2338,16 +2817,22 @@
    {
     "name": "Santiago de Diego",
     "orcid": "0000-0002-8823-7509",
+    "openalex": "A5011819836",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Cristina Regueiro",
     "orcid": "0000-0002-6031-9449",
+    "openalex": "A5069944020",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -2359,8 +2844,9 @@
    "doi": "https://doi.org/10.1109/access.2021.3131012",
    "pdf": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/09627693.pdf"
   },
-  "citations": 18,
+  "citations": 19,
   "openAccess": true,
+  "scope": null,
   "id": "2021-enabling-identity-iot-as-service-business-model"
  },
  {
@@ -2375,26 +2861,36 @@
    {
     "name": "J.A. Gómez-Hernández",
     "orcid": "0000-0002-8235-7366",
+    "openalex": "A5072244388",
+    "researcherid": null,
     "person": "jose-antonio-gomez-hernandez"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Juan Antonio Holgado-Terriza",
     "orcid": "0000-0002-8031-1276",
+    "openalex": "A5002261290",
+    "researcherid": "D-9995-2012",
     "person": null
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -2410,8 +2906,9 @@
    "doi": "https://doi.org/10.1109/access.2021.3097152",
    "pdf": "https://ieeexplore.ieee.org/ielx7/6287639/9312710/09483931.pdf"
   },
-  "citations": 10,
+  "citations": 11,
   "openAccess": true,
+  "scope": null,
   "id": "2021-aranac-bring-your-own-permissions-network-access"
  },
  {
@@ -2426,6 +2923,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -2437,10 +2936,11 @@
   "projects": [],
   "links": {
    "doi": "https://doi.org/10.18239/jornadas_2021.34.44",
-   "pdf": "https://doi.org/10.18239/jornadas_2021.34.44"
+   "oa": "https://doi.org/10.18239/jornadas_2021.34.44"
   },
   "citations": 2,
   "openAccess": true,
+  "scope": null,
   "id": "2021-analisis-normativa-sobre-seguridad-redes-sistemas-informacion"
  },
  {
@@ -2455,21 +2955,29 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "José Camacho",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-9804-8122",
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
-    "name": "Gabriel Maciá-Fernández",
-    "orcid": null,
-    "person": null
+    "name": "Gabriel Maciá‐Fernández",
+    "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
+    "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Ángel Ruíz-Zafra",
-    "orcid": null,
+    "orcid": "0000-0003-2626-2212",
+    "openalex": "A5030527386",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -2487,8 +2995,9 @@
    "doi": "https://doi.org/10.1177/1550147720921309",
    "pdf": "https://journals.sagepub.com/doi/pdf/10.1177/1550147720921309"
   },
-  "citations": 18,
+  "citations": 17,
   "openAccess": true,
+  "scope": null,
   "id": "2020-multivariate-statistical-network-monitoringsensor-effective-tool-real"
  },
  {
@@ -2503,21 +3012,29 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Daniel Urda",
     "orcid": "0000-0003-2662-798X",
+    "openalex": "A5037345774",
+    "researcherid": "B-2040-2017",
     "person": null
    },
    {
     "name": "Ignacio Díaz-Cano",
     "orcid": "0000-0002-5353-6760",
+    "openalex": "A5084785265",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Bernabè Dorronsoro",
     "orcid": "0000-0003-0481-790X",
+    "openalex": "A5061059522",
+    "researcherid": "D-5308-2011",
     "person": null
    }
   ],
@@ -2531,8 +3048,9 @@
    "doi": "https://doi.org/10.3390/app10051775",
    "pdf": "https://www.mdpi.com/2076-3417/10/5/1775/pdf?version=1583331586"
   },
-  "citations": 154,
+  "citations": 159,
   "openAccess": true,
+  "scope": null,
   "id": "2020-towards-reliable-comparison-evaluation-network-intrusion-detection"
  },
  {
@@ -2547,6 +3065,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -2562,8 +3082,9 @@
   "links": {
    "doi": "https://doi.org/10.1016/j.telpol.2020.101937"
   },
-  "citations": 236,
+  "citations": 263,
   "openAccess": false,
+  "scope": null,
   "id": "2020-artificial-intelligence-from-ethics-law"
  },
  {
@@ -2578,11 +3099,15 @@
    {
     "name": "Ángel Ruíz-Zafra",
     "orcid": "0000-0003-2626-2212",
+    "openalex": "A5030527386",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    }
   ],
@@ -2595,31 +3120,8 @@
   },
   "citations": 2,
   "openAccess": false,
+  "scope": "international",
   "id": "2020-distributed-digital-object-architecture-support-secure-iot"
- },
- {
-  "title": "Víctimas de conflictos y parte de su solución",
-  "year": 2020,
-  "date": "2020-01-01",
-  "type": "journal-article",
-  "venue": "Política exterior",
-  "publisher": null,
-  "abstract": "El 31 de octubre de 2020 se cumple el vigesimo aniversario de la Resolucion 1325 del Consejo de Seguridad de Naciones Unidas, que se ha convertido en la referencia internacional sobre el papel de las mujeres en los procesos de paz y en la seguridad en general. La resolucion fue el punto de partida para un conjunto de normas, politicas y planes de accion sobre mujer, paz y seguridad en la propia ONU, en organizaciones como la OTAN y en los 86 Estados que, el pasado agosto, habian adoptado ya planes de accion nacionales para implementarla. Espana fue pionera en esta iniciativa –el primer plan se aprobo en 2007– y hoy se ha convertido en un pais lider y en motor de su desarrollo, con una intensa actividad internacional para apoyarla. \nLa Resolucion 1325 supuso un hito, porque fue el origen de la aplicacion del criterio de genero en los ambitos de seguridad y defensa, y del reconocimiento de las mujeres como agentes activos en la prevencion, gestion y solucion de los conflictos, no solo como victimas de ellos. Y esta participacion se contempla de una manera global, tanto desde la perspectiva de las mujeres locales como de aquellas que forman parte de las fuerzas armadas u organizaciones desplegadas. \nLa Resolucion 1325 y su acervo derivado estan interconectados con la Agenda 2030 y los Objetivos de Desarrollo Sostenible, cuyo objetivo 5 introduce la cuestion de la igualdad de genero y el empoderamiento de la mujer. Los objetivos 16 y 17 requieren, respectivamente, promover sociedades justas, pacificas e inclusivas, y la formacion de alianzas para lograr esos objetivos. Las iniciativas de la ONU han consolidado de manera internacional la idea de que no puede concebirse el progreso sin considerar la igualdad de genero, y no puede concebirse la seguridad sin reflexionar…",
-  "authors": [
-   {
-    "name": "Margarita Robles Carrillo",
-    "orcid": "0000-0002-6324-4665",
-    "person": "margarita-robles-carrillo"
-   }
-  ],
-  "doi": null,
-  "openalex": "W3127210581",
-  "lines": [],
-  "projects": [],
-  "links": {},
-  "citations": 0,
-  "openAccess": false,
-  "id": "2020-victimas-conflictos-parte-su-solucion"
  },
  {
   "title": "Sanciones contra ciberataques: la acción de la Unión Europea",
@@ -2628,11 +3130,13 @@
   "type": "other",
   "venue": "bie3: Boletín IEEE",
   "publisher": null,
-  "abstract": "In July 2020, the European Union and its Member States have approved the first \\nsanctions against malicious activities in cyberspace. These measures are directed \\nagainst natural and legal persons of Chinese, Russian and North Korean nationality. The \\nprocess followed for their adoption has been long and complex because of the singular \\nsanctioning model provided for in the framework of the Union and the particularities of \\ncyber activity. The legal regime for sanctions includes the identification of the intended \\nsubjects, the nature and victims of cyber-attacks, the modalities and scope of the \\nrestrictive measures and the safeguards, controls and legal guarantees required to \\nensure the legality of the measures adopted by the Council.",
+  "abstract": "In July 2020, the European Union and its Member States have approved the first sanctions against malicious activities in cyberspace. These measures are directed against natural and legal persons of Chinese, Russian and North Korean nationality. The process followed for their adoption has been long and complex because of the singular sanctioning model provided for in the framework of the Union and the particularities of cyber activity. The legal regime for sanctions includes the identification of the intended subjects, the nature and victims of cyber-attacks, the modalities and scope of the restrictive measures and the safeguards, controls and legal guarantees required to ensure the legality of the measures adopted by the Council.",
   "authors": [
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -2645,6 +3149,7 @@
   "links": {},
   "citations": 2,
   "openAccess": false,
+  "scope": null,
   "id": "2020-sanciones-contra-ciberataques-accion-union-europea"
  },
  {
@@ -2654,11 +3159,13 @@
   "type": "journal-article",
   "venue": "bie3: Boletín IEEE",
   "publisher": null,
-  "abstract": "Francia ha definido su posición sobre el régimen jurídico de las operaciones en el \\nciberespacio en un documento, publicado en septiembre de 2019, bajo el título Droit \\ninternational appliqué aux operations dans le cyberspace (DIAOC). El DIAOC establece \\nel marco conceptual, el régimen aplicable a las operaciones cibernéticas en tiempos de \\npaz y el derecho aplicable a las ciberoperaciones en situación de conflicto armado. Los \\nprincipios básicos de la política francesa son dos: el cumplimiento del derecho \\ninternacional y la autoridad de Francia, en su condición de entidad soberana, para \\nadoptar decisiones políticas sobre operaciones en el ciberespacio. El DIAOC constituye \\nuna aportación extraordinariamente relevante en un contexto marcado por los trabajos \\ndesarrollados en el marco de Naciones Unidas a través del nuevo Grupo de Expertos \\nGubernamentales (GEG) y del Grupo de Trabajo de Composición Abierta (OEWG)",
+  "abstract": "Francia ha definido su posición sobre el régimen jurídico de las operaciones en el ciberespacio en un documento, publicado en septiembre de 2019, bajo el título Droit international appliqué aux operations dans le cyberspace (DIAOC). El DIAOC establece el marco conceptual, el régimen aplicable a las operaciones cibernéticas en tiempos de paz y el derecho aplicable a las ciberoperaciones en situación de conflicto armado. Los principios básicos de la política francesa son dos: el cumplimiento del derecho internacional y la autoridad de Francia, en su condición de entidad soberana, para adoptar decisiones políticas sobre operaciones en el ciberespacio. El DIAOC constituye una aportación extraordinariamente relevante en un contexto marcado por los trabajos desarrollados en el marco de Naciones Unidas a través del nuevo Grupo de Expertos Gubernamentales (GEG) y del Grupo de Trabajo de Composición Abierta (OEWG)",
   "authors": [
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -2668,9 +3175,12 @@
    "cyberlaw"
   ],
   "projects": [],
-  "links": {},
+  "links": {
+   "oa": "https://dialnet.unirioja.es/descarga/articulo/7552087.pdf"
+  },
   "citations": 0,
-  "openAccess": false,
+  "openAccess": true,
+  "scope": null,
   "id": "2020-posicion-francia-sobre-regimen-juridico-las-operaciones"
  },
  {
@@ -2685,6 +3195,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -2697,6 +3209,7 @@
   "links": {},
   "citations": 0,
   "openAccess": false,
+  "scope": null,
   "id": "2020-derechos-humanos-sociedad-digital-un-cambio-paradigma"
  },
  {
@@ -2705,12 +3218,14 @@
   "date": "2019-12-05",
   "type": "conference-paper",
   "venue": "Conferência Ibero-Americana WWW/Internet (CIAWI)",
-  "publisher": null,
+  "publisher": "IADIS Press",
   "abstract": "La evolución de las tecnologías de la información y la comunicación (TIC) constituye un desafío para el Derecho, enparticular, con las llamadas tecnologías disruptivas entre las que destaca la inteligencia artificial (IA). El debate sobre",
   "authors": [
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -2722,10 +3237,11 @@
   "projects": [],
   "links": {
    "doi": "https://doi.org/10.33965/ciaca2019_201914c040",
-   "pdf": "http://www.iadisportal.org/components/com_booklibrary/ebooks/201914C040.pdf"
+   "pdf": "https://www.iadisportal.org/components/com_booklibrary/ebooks/201914C040.pdf"
   },
   "citations": 0,
   "openAccess": true,
+  "scope": "international",
   "id": "2019-reflexiones-sobre-derecho-frente-las-tecnologias-disruptivas"
  },
  {
@@ -2740,22 +3256,30 @@
    {
     "name": "Marta Fuentes García",
     "orcid": "0000-0002-7428-1277",
-    "person": null
+    "openalex": "A5047318060",
+    "researcherid": null,
+    "person": "noemi-marta-fuentes-garcia"
    },
    {
     "name": "José M. González‐Martínez",
     "orcid": "0000-0001-5664-7661",
+    "openalex": "A5137871011",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    }
   ],
   "doi": "10.1002/cem.3188",
@@ -2772,7 +3296,41 @@
   },
   "citations": 1,
   "openAccess": false,
+  "scope": null,
   "id": "2019-paramo-enhanced-data-preprocessing-batch-multivariate-statistical"
+ },
+ {
+  "title": "Keynote speech 2: Cybersecurity and IoT: open challenges and perspectives",
+  "year": 2019,
+  "date": "2019-10-01",
+  "type": "other",
+  "venue": "International Conference on Social Networks Analysis, Management and Security (SNAMS)",
+  "publisher": "Institute of Electrical and Electronics Engineers",
+  "abstract": "With the advent of smart cities, smart homes and smart everything, the Internet-of-things (IoT) has become a very active area with an ever increasing impact in industry, education, homes, and current society in general. Due to this importance, IoT has attracted the attention of cybersecurity criminals, that leverage ubiquitous and vulnerable low-cost and low-resources devices to deploy their botnets. In this talk, we will discuss the main security problems that appear in the IoT deployment nowadays. A review of the most important vulnerabilities and attack strategies will be done, as well as the main existing security solutions. Finally, open challenges and new perspectives will be presented for discussion within the research community.",
+  "authors": [
+   {
+    "name": "Gabriel Maciá‐Fernández",
+    "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
+    "person": "gabriel-macia-fernandez"
+   }
+  ],
+  "doi": "10.1109/snams.2019.8931834",
+  "openalex": "W2996527920",
+  "lines": [
+   "ethical-hacking",
+   "intrusion-detection"
+  ],
+  "projects": [],
+  "links": {
+   "doi": "https://doi.org/10.1109/snams.2019.8931834",
+   "oa": "https://doi.org/10.1109/iotsms48152.2019.8939161"
+  },
+  "citations": 0,
+  "openAccess": false,
+  "scope": null,
+  "id": "2019-keynote-speech-2-cybersecurity-iot-open-challenges"
  },
  {
   "title": "Multivariate Big Data Analysis for intrusion detection: 5 steps from the haystack to the needle",
@@ -2786,21 +3344,29 @@
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Jose Manuel García-Giménez",
     "orcid": null,
+    "openalex": "A5045576162",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Marta Fuentes García",
     "orcid": "0000-0002-7428-1277",
-    "person": null
+    "openalex": "A5047318060",
+    "researcherid": null,
+    "person": "noemi-marta-fuentes-garcia"
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -2818,8 +3384,9 @@
    "doi": "https://doi.org/10.1016/j.cose.2019.101603",
    "oa": "https://arxiv.org/pdf/1906.11976"
   },
-  "citations": 46,
+  "citations": 47,
   "openAccess": true,
+  "scope": null,
   "id": "2019-multivariate-big-data-analysis-intrusion-detection-5"
  },
  {
@@ -2834,6 +3401,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -2847,8 +3416,9 @@
    "doi": "https://doi.org/10.18042/cepc/rdce.63.03",
    "pdf": "https://recyt.fecyt.es/index.php/RDCE/article/view/73760/44718"
   },
-  "citations": 2,
+  "citations": 4,
   "openAccess": true,
+  "scope": null,
   "id": "2019-modelo-neutralidad-red-union-europea-alcance-contenido"
  },
  {
@@ -2863,21 +3433,29 @@
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "J.A. Gómez-Hernández",
     "orcid": "0000-0002-8235-7366",
+    "openalex": "A5072244388",
+    "researcherid": null,
     "person": "jose-antonio-gomez-hernandez"
    },
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -2896,6 +3474,7 @@
   },
   "citations": 4,
   "openAccess": true,
+  "scope": null,
   "id": "2019-blockchain-based-forensic-system-collection-preservation-network"
  },
  {
@@ -2910,21 +3489,29 @@
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Marta Fuentes García",
     "orcid": "0000-0002-7428-1277",
-    "person": null
+    "openalex": "A5047318060",
+    "researcherid": null,
+    "person": "noemi-marta-fuentes-garcia"
    },
    {
     "name": "Edoardo Saccenti",
     "orcid": "0000-0001-8284-4829",
+    "openalex": "A5030625153",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -2938,8 +3525,9 @@
    "doi": "https://doi.org/10.1109/tifs.2019.2894358",
    "oa": "http://hdl.handle.net/10481/55289"
   },
-  "citations": 60,
+  "citations": 61,
   "openAccess": true,
+  "scope": null,
   "id": "2019-semi-supervised-multivariate-statistical-network-monitoring-learning"
  },
  {
@@ -2954,36 +3542,50 @@
    {
     "name": "José-Antonio Gómez-Hernández",
     "orcid": "0000-0003-4532-1142",
-    "person": null
+    "openalex": "A5054129265",
+    "researcherid": "M-9019-2019",
+    "person": "jose-antonio-gomez-hernandez"
    },
    {
     "name": "José Luis Olivares Camacho",
     "orcid": null,
+    "openalex": "A5022347142",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Pedro García Teodoro",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-6766-1936",
+    "openalex": "A5108396032",
+    "researcherid": null,
+    "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Gabriel Maciá Fernández",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-9256-453X",
+    "openalex": "A5113896231",
+    "researcherid": "C-6858-2012",
+    "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    },
    {
     "name": "Antonio Muñoz Ropa",
     "orcid": null,
+    "openalex": "A5004274335",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Juan Antonio Holgado-Terriza",
     "orcid": "0000-0002-8031-1276",
+    "openalex": "A5002261290",
+    "researcherid": "D-9995-2012",
     "person": null
    }
   ],
@@ -2996,6 +3598,7 @@
   "links": {},
   "citations": 0,
   "openAccess": false,
+  "scope": null,
   "id": "2019-visualizacion-analisis-trafico-movil-para-securizacion-redes"
  },
  {
@@ -3010,6 +3613,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -3023,6 +3628,7 @@
   "links": {},
   "citations": 2,
   "openAccess": false,
+  "scope": null,
   "id": "2019-seguridad-redes-sistemas-informacion-directiva-2016-1148"
  },
  {
@@ -3037,6 +3643,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -3049,6 +3657,7 @@
   "links": {},
   "citations": 2,
   "openAccess": false,
+  "scope": null,
   "id": "2019-regimen-juridico-las-operaciones-ciberespacio-estado-del"
  },
  {
@@ -3063,17 +3672,23 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    },
    {
     "name": "Gabriel Maciá Fernández",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-9256-453X",
+    "openalex": "A5113896231",
+    "researcherid": "C-6858-2012",
+    "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Pedro García Teodoro",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-6766-1936",
+    "openalex": "A5108396032",
+    "researcherid": null,
+    "person": "pedro-garcia-teodoro"
    }
   ],
   "doi": null,
@@ -3085,6 +3700,7 @@
   "links": {},
   "citations": 0,
   "openAccess": false,
+  "scope": null,
   "id": "2019-neutralidad-red-contexto-juridico-modelo-ejecucion-tecnica"
  },
  {
@@ -3099,21 +3715,29 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Gabriel Maciá Fernández",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-9256-453X",
+    "openalex": "A5113896231",
+    "researcherid": "C-6858-2012",
+    "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Ismael Jerez Ibáñez",
     "orcid": null,
+    "openalex": "A5007892039",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -3126,6 +3750,7 @@
   "links": {},
   "citations": 0,
   "openAccess": false,
+  "scope": null,
   "id": "2019-msnm-s-applied-network-monitoring-tool-anomaly"
  },
  {
@@ -3140,26 +3765,36 @@
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Roberto Therón",
     "orcid": "0000-0001-6739-8875",
+    "openalex": "A5081681790",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Jose Manuel García-Giménez",
     "orcid": null,
+    "openalex": "A5045576162",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -3177,8 +3812,9 @@
    "doi": "https://doi.org/10.1109/access.2019.2935154",
    "pdf": "https://ieeexplore.ieee.org/ielx7/6287639/8600701/08795478.pdf"
   },
-  "citations": 25,
+  "citations": 26,
   "openAccess": true,
+  "scope": null,
   "id": "2019-group-wise-principal-component-analysis-exploratory-intrusion"
  },
  {
@@ -3193,11 +3829,15 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Ignácio Cano",
     "orcid": null,
+    "openalex": null,
+    "researcherid": null,
     "person": null
    }
   ],
@@ -3210,6 +3850,7 @@
   "links": {},
   "citations": 1,
   "openAccess": false,
+  "scope": null,
   "id": "2019-evaluacion-algoritmos-clasificacion-para-deteccion-ataques-red"
  },
  {
@@ -3219,31 +3860,41 @@
   "type": "journal-article",
   "venue": "IET Information Security",
   "publisher": "Institution of Engineering and Technology",
-  "abstract": "Smartphone platforms are becoming increasingly complex, which gives way to software vulnerabilities difficult to identify and that might allow malware developers to gain unauthorised privileges through technical exploitation. However, the authors maintain that these types of attacks indirectly renders a number of unexpected behaviours in the system that can be profiled. In this work, the authors present CoME , an anomaly‐based methodology aiming at detecting software exploitation in Android systems. CoME models the normal behaviour of a given software component or service and it is capable of identifying any unanticipated behaviour. To this end, they first monitor the normal operation of a given exploitable component through lightweight virtual introspection. Then, they use a multivariate analysis approach to estimate the normality model and detect anomalies. They evaluate their system against one of the most critical vulnerable and widely exploited services in Android, i.e. the mediaserver . Results show that the proposed approach can not only provide a meaningful explanatory of discriminant features for illegitimate activities, but can also be used to accurately detect malicious software exploitations at runtime.",
+  "abstract": "Smartphone platforms are becoming increasingly complex, which gives way to software vulnerabilities difficult to identify and that might allow malware developers to gain unauthorised privileges through technical exploitation. However, the authors maintain that these types of attacks indirectly renders a number of unexpected behaviours in the system that can be profiled. In this work, the authors present CoME, an anomaly‐based methodology aiming at detecting software exploitation in Android systems. CoME models the normal behaviour of a given software component or service and it is capable of identifying any unanticipated behaviour. To this end, they first monitor the normal operation of a given exploitable component through lightweight virtual introspection. Then, they use a multivariate analysis approach to estimate the normality model and detect anomalies. They evaluate their system against one of the most critical vulnerable and widely exploited services in Android, i.e. the mediaserver. Results show that the proposed approach can not only provide a meaningful explanatory of discriminant features for illegitimate activities, but can also be used to accurately detect malicious software exploitations at runtime.",
   "authors": [
    {
     "name": "Guillermo Suárez‐Tangil",
     "orcid": "0000-0002-0455-2553",
+    "openalex": "A5004037873",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Santanu Kumar Dash",
     "orcid": "0000-0002-5674-8531",
+    "openalex": "A5004997665",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Lorenzo Cavallaro",
     "orcid": "0000-0002-3878-2680",
+    "openalex": "A5036908366",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -3261,6 +3912,7 @@
   },
   "citations": 8,
   "openAccess": true,
+  "scope": null,
   "id": "2018-anomalybased-exploratory-analysis-detection-exploits-android-mediaserver"
  },
  {
@@ -3275,6 +3927,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -3288,9 +3942,39 @@
    "doi": "https://doi.org/10.18042/cepc/rdce.60.03",
    "pdf": "https://recyt.fecyt.es/index.php/RDCE/article/download/64023/40424"
   },
-  "citations": 7,
+  "citations": 10,
   "openAccess": true,
+  "scope": null,
   "id": "2018-seguridad-redes-sistemas-informacion-union-europea-un"
+ },
+ {
+  "title": "Ciberguerra y ciberseguridad: la libertad bajo el big data",
+  "year": 2018,
+  "date": "2018-07-10",
+  "type": "book-chapter",
+  "venue": "Diálogos sobre democracias bajo control 8",
+  "publisher": null,
+  "abstract": null,
+  "authors": [
+   {
+    "name": "Margarita Robles Carrillo",
+    "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
+    "person": "margarita-robles-carrillo"
+   }
+  ],
+  "doi": null,
+  "openalex": null,
+  "lines": [
+   "data-processing"
+  ],
+  "projects": [],
+  "links": {},
+  "citations": 0,
+  "openAccess": false,
+  "scope": null,
+  "id": "2018-ciberguerra-ciberseguridad-libertad-bajo-big-data"
  },
  {
   "title": "La reforma de la corporación para la asignación de nombres y números de Internet (ICANN): un análisis en términos de legitimidad",
@@ -3304,6 +3988,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -3317,8 +4003,9 @@
    "doi": "https://doi.org/10.17103/redi.70.2.2018.1.06",
    "oa": "https://doi.org/10.17103/redi.70.2.2018.1.06"
   },
-  "citations": 2,
+  "citations": 3,
   "openAccess": true,
+  "scope": null,
   "id": "2018-reforma-corporacion-para-asignacion-nombres-numeros-internet"
  },
  {
@@ -3333,11 +4020,15 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Bernabè Dorronsoro",
     "orcid": "0000-0003-0481-790X",
+    "openalex": "A5061059522",
+    "researcherid": "D-5308-2011",
     "person": null
    }
   ],
@@ -3355,6 +4046,7 @@
   },
   "citations": 2,
   "openAccess": false,
+  "scope": "international",
   "id": "2018-way-protecting-manets-against-security-threats-proactive"
  },
  {
@@ -3369,17 +4061,23 @@
    {
     "name": "Saeed Salah",
     "orcid": "0000-0002-4525-7825",
+    "openalex": "A5083819388",
+    "researcherid": "W-4820-2017",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Jesús E. Díaz-Verdejo",
     "orcid": "0000-0002-8424-9932",
-    "person": null
+    "openalex": "A5071465643",
+    "researcherid": "B-5372-2011",
+    "person": "jesus-esteban-diaz-verdejo"
    }
   ],
   "doi": "10.1016/j.inffus.2018.01.011",
@@ -3397,6 +4095,7 @@
   },
   "citations": 19,
   "openAccess": true,
+  "scope": null,
   "id": "2018-fusing-information-from-tickets-alerts-improve-incident"
  },
  {
@@ -3410,32 +4109,44 @@
   "authors": [
    {
     "name": "Gabriel Maciá Fernández",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-9256-453X",
+    "openalex": "A5113896231",
+    "researcherid": "C-6858-2012",
+    "person": "gabriel-macia-fernandez"
    },
    {
     "name": "José Antonio Camacho Ballesta",
     "orcid": "0000-0002-9786-5400",
+    "openalex": "A5102846982",
+    "researcherid": "I-1700-2015",
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Marta Fuentes García",
     "orcid": "0000-0002-7428-1277",
-    "person": null
+    "openalex": "A5047318060",
+    "researcherid": null,
+    "person": "noemi-marta-fuentes-garcia"
    },
    {
     "name": "Pedro García Teodoro",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-6766-1936",
+    "openalex": "A5108396032",
+    "researcherid": null,
+    "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Roberto Therón",
     "orcid": "0000-0001-6739-8875",
+    "openalex": "A5081681790",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -3449,6 +4160,7 @@
   "links": {},
   "citations": 1,
   "openAccess": false,
+  "scope": null,
   "id": "2018-un-resumen-ugr16-un-nuevo-conjunto-datos"
  },
  {
@@ -3458,11 +4170,13 @@
   "type": "journal-article",
   "venue": "bie3: Boletín IEEE",
   "publisher": null,
-  "abstract": "The process of integrating Directive 2016/1148 on Network Security and Information\\nSystems into Spanish law is a legislative priority. There are three reasons: the importance\\nof the subject, the complexity of the legal regime envisaged in the Directive and the\\nproximity of the expected deadline for its transposition. The Draft Law on Security of\\nNetworks and Systems establishes a comprehensible and coherent normative structure.\\nThe analysis of its legal, regulatory, organic and supervisory and sanctioning regime\\nallows to determine the degree of adequacy of this normative with respect to the Directive.\\nThere are some advances and deficiencies.",
+  "abstract": "The process of integrating Directive 2016/1148 on Network Security and Information Systems into Spanish law is a legislative priority. There are three reasons: the importance of the subject, the complexity of the legal regime envisaged in the Directive and the proximity of the expected deadline for its transposition. The Draft Law on Security of Networks and Systems establishes a comprehensible and coherent normative structure. The analysis of its legal, regulatory, organic and supervisory and sanctioning regime allows to determine the degree of adequacy of this normative with respect to the Directive. There are some advances and deficiencies.",
   "authors": [
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -3473,9 +4187,12 @@
    "intrusion-detection"
   ],
   "projects": [],
-  "links": {},
-  "citations": 1,
-  "openAccess": false,
+  "links": {
+   "oa": "https://dialnet.unirioja.es/servlet/oaiart?codigo=6715621"
+  },
+  "citations": 2,
+  "openAccess": true,
+  "scope": null,
   "id": "2018-proceso-transposicion-directiva-sobre-seguridad-redes-sistemas"
  },
  {
@@ -3490,12 +4207,16 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    },
    {
     "name": "Pedro García Teodoro",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-6766-1936",
+    "openalex": "A5108396032",
+    "researcherid": null,
+    "person": "pedro-garcia-teodoro"
    }
   ],
   "doi": null,
@@ -3507,6 +4228,7 @@
   "links": {},
   "citations": 0,
   "openAccess": false,
+  "scope": null,
   "id": "2018-medidas-aplicacion-directiva-nis-alcance-limitaciones"
  },
  {
@@ -3520,37 +4242,51 @@
   "authors": [
    {
     "name": "Pedro García Teodoro",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-6766-1936",
+    "openalex": "A5108396032",
+    "researcherid": null,
+    "person": "pedro-garcia-teodoro"
    },
    {
     "name": "José Antonio Camacho Ballesta",
     "orcid": "0000-0002-9786-5400",
+    "openalex": "A5102846982",
+    "researcherid": "I-1700-2015",
     "person": null
    },
    {
     "name": "Gabriel Maciá Fernández",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-9256-453X",
+    "openalex": "A5113896231",
+    "researcherid": "C-6858-2012",
+    "person": "gabriel-macia-fernandez"
    },
    {
     "name": "José-Antonio Gómez-Hernández",
     "orcid": "0000-0003-4532-1142",
-    "person": null
+    "openalex": "A5054129265",
+    "researcherid": "M-9019-2019",
+    "person": "jose-antonio-gomez-hernandez"
    },
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    },
    {
     "name": "Juan Antonio Holgado-Terriza",
     "orcid": "0000-0002-8031-1276",
+    "openalex": "A5002261290",
+    "researcherid": "D-9995-2012",
     "person": null
    },
    {
     "name": "Antonio Muñoz Ropa",
     "orcid": null,
+    "openalex": "A5004274335",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -3561,33 +4297,35 @@
   "links": {},
   "citations": 0,
   "openAccess": false,
+  "scope": null,
   "id": "2018-gestion-dinamica-seguridad-dispositivos-moviles"
  },
  {
-  "title": "La dimensione europea dell’istruzione superiore",
+  "title": "Medidas de aplicación de la Directiva NIS a Proveedores de Servicios Digitales: Alcance y limitaciones",
   "year": 2018,
-  "date": "2018-01-01",
-  "type": "other",
-  "venue": "Revista de Derecho Comunitario Europeo",
-  "publisher": "Center for Political and Constitutional Studies",
+  "date": null,
+  "type": "book-chapter",
+  "venue": "Actas de las IV Jornadas Nacionales de Investigación en Ciberseguridad",
+  "publisher": null,
   "abstract": null,
   "authors": [
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
   "doi": null,
-  "openalex": "W2912930108",
-  "lines": [
-   "cyberlaw"
-  ],
+  "openalex": null,
+  "lines": [],
   "projects": [],
   "links": {},
   "citations": 0,
   "openAccess": false,
-  "id": "2018-dimensione-europea-dellistruzione-superiore"
+  "scope": null,
+  "id": "2018-medidas-aplicacion-directiva-nis-proveedores-servicios-digitales"
  },
  {
   "title": "Evaluation of diagnosis methods in PCA-based Multivariate Statistical Process Control",
@@ -3601,17 +4339,23 @@
    {
     "name": "Marta Fuentes García",
     "orcid": "0000-0002-7428-1277",
-    "person": null
+    "openalex": "A5047318060",
+    "researcherid": null,
+    "person": "noemi-marta-fuentes-garcia"
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    }
   ],
   "doi": "10.1016/j.chemolab.2017.12.008",
@@ -3627,8 +4371,9 @@
    "doi": "https://doi.org/10.1016/j.chemolab.2017.12.008",
    "oa": "http://hdl.handle.net/10481/55293"
   },
-  "citations": 45,
+  "citations": 48,
   "openAccess": true,
+  "scope": null,
   "id": "2017-evaluation-diagnosis-methods-pca-based-multivariate-statistical"
  },
  {
@@ -3643,16 +4388,22 @@
    {
     "name": "J.A. Gómez-Hernández",
     "orcid": "0000-0002-8235-7366",
+    "openalex": "A5072244388",
+    "researcherid": null,
     "person": "jose-antonio-gomez-hernandez"
    },
    {
     "name": "L. Álvarez-González",
     "orcid": null,
+    "openalex": "A5034603019",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -3670,8 +4421,9 @@
    "doi": "https://doi.org/10.1016/j.cose.2017.11.019",
    "oa": "http://hdl.handle.net/10481/55284"
   },
-  "citations": 182,
+  "citations": 184,
   "openAccess": true,
+  "scope": null,
   "id": "2017-r-locker-thwarting-ransomware-action-through-honeyfile"
  },
  {
@@ -3686,26 +4438,36 @@
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Roberto Therón",
     "orcid": "0000-0001-6739-8875",
+    "openalex": "A5081681790",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -3722,8 +4484,9 @@
    "doi": "https://doi.org/10.1016/j.cose.2017.11.004",
    "oa": "http://hdl.handle.net/10481/55280"
   },
-  "citations": 279,
+  "citations": 300,
   "openAccess": true,
+  "scope": null,
   "id": "2017-ugr16-new-dataset-evaluation-cyclostationarity-based-network"
  },
  {
@@ -3738,26 +4501,36 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Eduardo Feo Flushing",
     "orcid": "0000-0002-0005-7133",
+    "openalex": "A5044318367",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Gianni A. Di",
     "orcid": "0000-0002-2125-0557",
+    "openalex": "A5002388392",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -3775,8 +4548,9 @@
    "doi": "https://doi.org/10.1016/j.comcom.2017.10.012",
    "oa": "http://hdl.handle.net/10481/55291"
   },
-  "citations": 34,
+  "citations": 33,
   "openAccess": true,
+  "scope": null,
   "id": "2017-dynamical-relay-node-placement-solution-manets"
  },
  {
@@ -3785,27 +4559,35 @@
   "date": "2017-10-01",
   "type": "conference-paper",
   "venue": "IEEE Symposium on Visualization for Cyber Security (VIZSEC)",
-  "publisher": null,
+  "publisher": "IEEE",
   "abstract": "In this paper, we introduce a new visualization tool for network-wide intrusion detection. It is based in multivariate anomaly detection with a combination between Principal Component Analysis (PCA) and a new variant called Group-wise PCA (GPCA). Combining these methodologies with the capabilities of interactive visualization, the resulting tool is a highly flexible and intuitive interface that allows the user to navigate through the enormous amount of data collected in the network, in order to find anomalous or unexpected behaviors. We use a real case study to illustrate the capability of the tool to unveil the complex mixture of information that can be found in network security/traffic data and identify and diagnose anomalies in it.",
   "authors": [
    {
     "name": "Roberto Therón",
     "orcid": "0000-0001-6739-8875",
+    "openalex": "A5081681790",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Gabriel Macia Fernndez",
     "orcid": null,
+    "openalex": "A5087952444",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -3819,8 +4601,9 @@
   "links": {
    "doi": "https://doi.org/10.1109/vizsec.2017.8062198"
   },
-  "citations": 21,
+  "citations": 22,
   "openAccess": false,
+  "scope": "international",
   "id": "2017-network-wide-intrusion-detection-supported-by-multivariate"
  },
  {
@@ -3835,31 +4618,43 @@
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "José Camacho",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-9804-8122",
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Marta Fuentes García",
     "orcid": "0000-0002-7428-1277",
-    "person": null
+    "openalex": "A5047318060",
+    "researcherid": null,
+    "person": "noemi-marta-fuentes-garcia"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Roberto Therón",
     "orcid": "0000-0001-6739-8875",
+    "openalex": "A5081681790",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -3871,11 +4666,39 @@
   "projects": [],
   "links": {
    "doi": "https://doi.org/10.4995/jitel2017.2017.6520",
-   "pdf": "http://ocs.editorial.upv.es/index.php/JITEL/JITEL2017/paper/download/6520/3206"
+   "pdf": "https://ocs.editorial.upv.es/index.php/JITEL/JITEL2017/paper/download/6520/3206"
   },
-  "citations": 9,
+  "citations": 10,
   "openAccess": true,
+  "scope": "national",
   "id": "2017-ugr16-un-nuevo-conjunto-datos-para-evaluacion"
+ },
+ {
+  "title": "Gobernanza política política versus gobernanza tecnológica del ciberespacio",
+  "year": 2017,
+  "date": "2017-05-23",
+  "type": "other",
+  "venue": "Descripción de la publicación Boletín del Instituto Español de Estudios Estratégicos",
+  "publisher": null,
+  "abstract": null,
+  "authors": [
+   {
+    "name": "Margarita Robles Carrillo",
+    "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
+    "person": "margarita-robles-carrillo"
+   }
+  ],
+  "doi": null,
+  "openalex": null,
+  "lines": [],
+  "projects": [],
+  "links": {},
+  "citations": 0,
+  "openAccess": false,
+  "scope": null,
+  "id": "2017-gobernanza-politica-politica-versus-gobernanza-tecnologica-del"
  },
  {
   "title": "Traffic Monitoring and Diagnosis with Multivariate Statistical Network Monitoring: A Case Study",
@@ -3889,16 +4712,22 @@
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -3914,6 +4743,7 @@
   },
   "citations": 12,
   "openAccess": false,
+  "scope": "international",
   "id": "2017-traffic-monitoring-diagnosis-multivariate-statistical-network-monitoring"
  },
  {
@@ -3928,16 +4758,22 @@
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Alberto Casares-Andres",
     "orcid": null,
+    "openalex": "A5085829743",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -3951,8 +4787,9 @@
    "doi": "https://doi.org/10.1109/mcom.2017.1600959",
    "oa": "http://hdl.handle.net/10481/55281"
   },
-  "citations": 3,
+  "citations": 4,
   "openAccess": true,
+  "scope": null,
   "id": "2017-understanding-existence-deep-torrent"
  },
  {
@@ -3967,6 +4804,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -3979,6 +4818,7 @@
   "links": {},
   "citations": 1,
   "openAccess": false,
+  "scope": null,
   "id": "2017-proceso-reforma-icann-objetivos-regimen-juridico-estructura"
  },
  {
@@ -3988,11 +4828,13 @@
   "type": "journal-article",
   "venue": "bie3: Boletín IEEE",
   "publisher": null,
-  "abstract": "The governance of cyberspace is being defined politically and technologically. The \\nICANN reform process has resulted in the establishment of essential objectives and \\nvalues and the establishment of an organizational structure according to the \\nmultistakeholder model of organ\\nization with little representation of States. International \\npolitical debate, particularly within the framework of the United Nations, is leading to the \\nimplementation of a model of traditional interstate governance without participation of \\ncivil society.",
+  "abstract": "The governance of cyberspace is being defined politically and technologically. The ICANN reform process has resulted in the establishment of essential objectives and values and the establishment of an organizational structure according to the multistakeholder model of organ ization with little representation of States. International political debate, particularly within the framework of the United Nations, is leading to the implementation of a model of traditional interstate governance without participation of civil society.",
   "authors": [
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -4005,6 +4847,7 @@
   "links": {},
   "citations": 4,
   "openAccess": false,
+  "scope": null,
   "id": "2017-gobernanza-politica-versus-gobernanza-tecnologica-del-ciberespacio"
  },
  {
@@ -4019,21 +4862,29 @@
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    }
   ],
@@ -4047,9 +4898,37 @@
   "links": {
    "doi": "https://doi.org/10.1109/wifs.2016.7823895"
   },
-  "citations": 14,
+  "citations": 13,
   "openAccess": false,
+  "scope": "international",
   "id": "2016-hierarchical-pca-based-multivariate-statistical-network-monitoring"
+ },
+ {
+  "title": "Los principios rectores de la cooperación internacional en el ciberespacio. Alcance y contenido del consenso entre los Estados",
+  "year": 2016,
+  "date": "2016-11-17",
+  "type": "other",
+  "venue": "Revista Iberoamericana de Derecho Internacional y de la Integración - Número 5 - Noviembre 2016",
+  "publisher": null,
+  "abstract": null,
+  "authors": [
+   {
+    "name": "Margarita Robles Carrillo",
+    "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
+    "person": "margarita-robles-carrillo"
+   }
+  ],
+  "doi": null,
+  "openalex": null,
+  "lines": [],
+  "projects": [],
+  "links": {},
+  "citations": 0,
+  "openAccess": false,
+  "scope": null,
+  "id": "2016-los-principios-rectores-cooperacion-internacional-ciberespacio-alcance"
  },
  {
   "title": "Networkmetrics: multivariate big data analysis in the context of the internet",
@@ -4063,21 +4942,29 @@
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "James J. Treinen",
     "orcid": null,
+    "openalex": "A5089612639",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -4093,9 +4980,37 @@
    "oa": "http://hdl.handle.net/10481/55288",
    "pdf": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/cem.2829"
   },
-  "citations": 12,
+  "citations": 11,
   "openAccess": true,
+  "scope": null,
   "id": "2016-networkmetrics-multivariate-big-data-analysis-context-internet"
+ },
+ {
+  "title": "Tecnología y Derecho: el FBI contra Apple",
+  "year": 2016,
+  "date": "2016-06-17",
+  "type": "book-chapter",
+  "venue": "Actas de las II Jornadas Nacionales de Investigación en Ciberseguridad",
+  "publisher": null,
+  "abstract": null,
+  "authors": [
+   {
+    "name": "Margarita Robles Carrillo",
+    "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
+    "person": "margarita-robles-carrillo"
+   }
+  ],
+  "doi": null,
+  "openalex": null,
+  "lines": [],
+  "projects": [],
+  "links": {},
+  "citations": 0,
+  "openAccess": false,
+  "scope": null,
+  "id": "2016-tecnologia-derecho-fbi-contra-apple"
  },
  {
   "title": "ADroid: anomaly-based detection of malicious events in Android platforms",
@@ -4109,30 +5024,40 @@
    {
     "name": "A. Ruiz-Heras",
     "orcid": null,
+    "openalex": "A5076608565",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Leovigildo Sánchez‐Casado",
     "orcid": "0000-0002-9700-3851",
+    "openalex": "A5081472542",
+    "researcherid": "N-3649-2014",
     "person": null
    }
   ],
   "doi": "10.1007/s10207-016-0333-1",
   "openalex": "W2472522292",
   "lines": [
+   "data-processing",
    "intrusion-detection"
   ],
-  "projects": [],
+  "projects": [
+   "security-event-visualization"
+  ],
   "links": {
    "doi": "https://doi.org/10.1007/s10207-016-0333-1"
   },
-  "citations": 13,
+  "citations": 14,
   "openAccess": false,
+  "scope": null,
   "id": "2016-adroid-anomaly-based-detection-malicious-events-android"
  },
  {
@@ -4147,40 +5072,54 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Eduardo Feo Flushing",
     "orcid": "0000-0002-0005-7133",
+    "openalex": "A5044318367",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Gianni A. Di",
     "orcid": "0000-0002-2125-0557",
+    "openalex": "A5002388392",
+    "researcherid": null,
     "person": null
    }
   ],
   "doi": "10.1007/978-3-319-39324-7_29",
   "openalex": "W2497686537",
   "lines": [
+   "data-processing",
    "intrusion-detection"
   ],
-  "projects": [],
+  "projects": [
+   "security-event-visualization"
+  ],
   "links": {
    "doi": "https://doi.org/10.1007/978-3-319-39324-7_29"
   },
   "citations": 9,
   "openAccess": false,
+  "scope": "international",
   "id": "2016-drns-dynamical-relay-node-placement-solution"
  },
  {
@@ -4190,11 +5129,13 @@
   "type": "journal-article",
   "venue": "Revista Chilena de Derecho y Ciencia Política",
   "publisher": "Temuco Catholic University",
-  "abstract": "El ciberespacio es un ámbito en el que el avance y el desarrollo tecnológicos, imparables en su velocidad y en su impacto, contrastan con una situación de relativo impasse desde el punto de vista jurídico. El derecho se ha ocupado de su regulación mediante una aproximación sectorial, coyuntural y fragmentaria que difícilmente puede cubrir sus necesidades de normación. El aumento de la criminalidad y de la conflictividad cibernética constituye una prueba evidente y constante de las carencias de esa regulación.La ordenación jurídica del ciberespacio requiere un planteamiento global y coherente sobre la base de un análisis previo de esta realidad y de los condicionantes y presupuestos que impone y que la diferencian de otros espacios sujetos a regulación. La amenaza cibernética supone un cambio de paradigma porque es diferente, completamente deslocalizada, insuficientemente apreciada y de naturaleza estructural. La conflictividad ciberespacial se manifiesta, asimismo, de un modo singular en la cibercriminalidad, el ciberespionaje, el ciberterrorismo y la ciberguerra, diferenciándose de sus homólogas no virtuales y difuminándose los límites entre esas diversas categorías. El ciberespacio impone, también, la necesidad de abordar ciertos cambios en los modelos de organización interna e internacional.",
+  "abstract": "El ciberespacio es un ámbito en el que el avance y el desarrollo tecnológico, imparables en su velocidad y en su impacto, contrastan con una situación de relativo impasse desde el punto de vista jurídico. El derecho se ha ocupado de su regulación mediante una aproximación sectorial, coyuntural y fragmentaria que difícilmente puede cubrir sus necesidades de normación. El aumento de la criminalidad y de la conflictividad cibernética constituye una prueba evidente y constante de las carencias de esa regulación. La ordenación jurídica del ciberespacio requiere un planteamiento global y coherente sobre la base de un análisis previo de esta realidad y de los condicionantes y presupuestos que impone y que la diferencian de otros espacios sujetos a regulación. La amenaza cibernética supone un cambio de paradigma porque es diferente, completamente deslocalizada, insuficientemente apreciada y de naturaleza estructural. La conflictividad ciberespacial se manifiesta, asimismo, de un modo singular en la cibercriminalidad, el ciberespionaje, el ciberterrorismo y la ciberguerra, diferenciándose de sushomólogas no virtuales y difuminándose los límites entre esas diversas categorías. El ciberespacio impone, también, la necesidad de abordar ciertos cambios en los modelos de organización interna e internacional.",
   "authors": [
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -4210,6 +5151,7 @@
   },
   "citations": 9,
   "openAccess": true,
+  "scope": null,
   "id": "2016-ciberespacio-presupuestos-para-su-ordenacion-juridico-internacional"
  },
  {
@@ -4224,36 +5166,49 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
   "doi": "10.1016/j.adhoc.2016.03.007",
   "openalex": "W2320786982",
   "lines": [
+   "data-processing",
    "intrusion-detection"
   ],
-  "projects": [],
+  "projects": [
+   "manet-survivability",
+   "security-event-visualization"
+  ],
   "links": {
    "doi": "https://doi.org/10.1016/j.adhoc.2016.03.007",
    "oa": "http://hdl.handle.net/10481/55292"
   },
-  "citations": 55,
+  "citations": 54,
   "openAccess": true,
+  "scope": null,
   "id": "2016-optimal-relay-placement-multi-hop-wireless-networks"
  },
  {
@@ -4268,21 +5223,29 @@
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Alejandro Pérez-Villegas",
     "orcid": null,
+    "openalex": "A5086570554",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -4299,8 +5262,9 @@
    "doi": "https://doi.org/10.1016/j.cose.2016.02.008",
    "oa": "http://hdl.handle.net/10481/55287"
   },
-  "citations": 140,
+  "citations": 150,
   "openAccess": true,
+  "scope": null,
   "id": "2016-pca-based-multivariate-statistical-network-monitoring-anomaly"
  },
  {
@@ -4315,11 +5279,15 @@
    {
     "name": "Ángel Gómez de Ágreda",
     "orcid": "0000-0003-1036-6324",
+    "openalex": "A5000979638",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -4332,6 +5300,7 @@
   "links": {},
   "citations": 2,
   "openAccess": false,
+  "scope": null,
   "id": "2016-tecnologoia-derecho-fbi-contra-apple"
  },
  {
@@ -4341,11 +5310,13 @@
   "type": "thesis",
   "venue": "Institutional Repository of the University of Granada (University of Granada)",
   "publisher": "Universidad de Granada",
-  "abstract": "Tecnológicamente hablando, nos encontramos dentro de un escenario de cambios continuos y acelerados. La constante innovación y apuesta por nuevas tecnologías ha llevado a la interconexión de gran cantidad de dispositivos de diversa naturaleza y propósito. Personas y “cosas” (things) están hoy casi inevitablemente unidos. Teléfonos móviles, tabletas, artilugios portátiles para llevar puestos (wearable devices), automóviles, etc., se conectan e interactúan entre sí, cambiando en cierto modo los hábitos de las personas gracias a la aparición de nuevos servicios y aplicaciones relacionados. Esta variopinta amalgama de dispositivos y servicios ofertados demanda la necesaria infraestructura de comunicación que los soporte. En este marco, las redes ad hoc son especialmente idóneas para tal fin. Dependiendo del contexto de uso nos podemos encontrar con redes ad hoc móviles (MANET (Mobile Ad hoc NETwork)), redes de sensores (WSN (Wireless Sensor Network)) o redes vehiculares (VANET(Vehicular Ad hoc NETwork)) o incluso aquellas en las que los artefactos que hacen las veces de nodos, poseen la capacidad de volar (FANET (Flying Ad hoc NETwork)).\\n\\nEl objetivo principal del presente trabajo de tesis es el desarrollo y puesta en marcha de esquemas de respuesta y tolerancia que contribuyan a la continuidad de la red y de los servicios que esta ofrece, más allá de la actuación específica sobre determinados ataques. A su vez, y no menos importante, es objetivo también construir sistemas de seguridad que habiliten la integración e interacción de diferentes líneas de defensa, como parte de un esquema completo frente amenazas de seguridad. En este sentido, llevaremos a cabo el diseño de los mecanismos necesarios para el despliegue de soluciones integrales de seguridad, como pilar fundamental hacia la consecución de sistemas y redes con capacidad de supervivencia.",
+  "abstract": "Tecnológicamente hablando, nos encontramos dentro de un escenario de cambios continuos y acelerados. La constante innovación y apuesta por nuevas tecnologías ha llevado a la interconexión de gran cantidad de dispositivos de diversa naturaleza y propósito. Personas y “cosas” (things) están hoy casi inevitablemente unidos. Teléfonos móviles, tabletas, artilugios portátiles para llevar puestos (wearable devices), automóviles, etc., se conectan e interactúan entre sí, cambiando en cierto modo los hábitos de las personas gracias a la aparición de nuevos servicios y aplicaciones relacionados. Esta variopinta amalgama de dispositivos y servicios ofertados demanda la necesaria infraestructura de comunicación que los soporte. En este marco, las redes ad hoc son especialmente idóneas para tal fin. Dependiendo del contexto de uso nos podemos encontrar con redes ad hoc móviles (MANET (Mobile Ad hoc NETwork)), redes de sensores (WSN (Wireless Sensor Network)) o redes vehiculares (VANET(Vehicular Ad hoc NETwork)) o incluso aquellas en las que los artefactos que hacen las veces de nodos, poseen la capacidad de volar (FANET (Flying Ad hoc NETwork)). El objetivo principal del presente trabajo de tesis es el desarrollo y puesta en marcha de esquemas de respuesta y tolerancia que contribuyan a la continuidad de la red y de los servicios que esta ofrece, más allá de la actuación específica sobre determinados ataques. A su vez, y no menos importante, es objetivo también construir sistemas de seguridad que habiliten la integración e interacción de diferentes líneas de defensa, como parte de un esquema completo frente amenazas de seguridad. En este sentido, llevaremos a cabo el diseño de los mecanismos necesarios para el despliegue de soluciones integrales de seguridad, como pilar fundamental hacia la consecución de sistemas y redes con capacidad de supervivencia.",
   "authors": [
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    }
   ],
@@ -4360,6 +5331,7 @@
   },
   "citations": 2,
   "openAccess": true,
+  "scope": null,
   "id": "2016-supervivencia-redes-ad-hoc-mecanismos-tolerancia-reaccion"
  },
  {
@@ -4374,22 +5346,30 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    },
    {
     "name": "José-Antonio Gómez-Hernández",
     "orcid": "0000-0003-4532-1142",
-    "person": null
+    "openalex": "A5054129265",
+    "researcherid": "M-9019-2019",
+    "person": "jose-antonio-gomez-hernandez"
    },
    {
     "name": "José Camacho Páez",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-9804-8122",
+    "openalex": "A5065250251",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Pedro García Teodoro",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-6766-1936",
+    "openalex": "A5108396032",
+    "researcherid": null,
+    "person": "pedro-garcia-teodoro"
    }
   ],
   "doi": null,
@@ -4401,33 +5381,8 @@
   "links": {},
   "citations": 0,
   "openAccess": false,
+  "scope": null,
   "id": "2016-sobre-las-responsabilidades-juridicas-un-profesional-ciberseguridad"
- },
- {
-  "title": "FRANCISCO J. RUIZ GONZÁLEZ: La Arquitectura de Seguridad Europea: un sistema imperfecto e inacabado",
-  "year": 2016,
-  "date": "2016-01-01",
-  "type": "other",
-  "venue": "Revista de Derecho Comunitario Europeo",
-  "publisher": "Center for Political and Constitutional Studies",
-  "abstract": null,
-  "authors": [
-   {
-    "name": "Margarita Robles Carrillo",
-    "orcid": "0000-0002-6324-4665",
-    "person": "margarita-robles-carrillo"
-   }
-  ],
-  "doi": null,
-  "openalex": "W2740912965",
-  "lines": [
-   "cyberlaw"
-  ],
-  "projects": [],
-  "links": {},
-  "citations": 0,
-  "openAccess": false,
-  "id": "2016-francisco-j-ruiz-gonzalez-arquitectura-seguridad-europea"
  },
  {
   "title": "El concepto de arma cibernética en el marco internacional: una aproximación funcional.",
@@ -4436,11 +5391,13 @@
   "type": "journal-article",
   "venue": "bie3: Boletín IEEE",
   "publisher": null,
-  "abstract": "The definition of a concept of cyber weapon is necessary for the effective\\nimplementation of the principle of prohibition of the threat and use of force in the\\ninternational arena. This paper examines, first, as a general context, the contrast\\nbetween the political and institutional discourse and international practice in relation to\\nthe effectiveness of this principle in the cyber environment. Secondly, this work presents the main concepts of the notion of cyber weapon made from an instrumental or material\\nperspective. Finally, the paper proposes the adoption of a functional concept of cyber\\nweapon capable of distinguishing those actions taking into account the versatility of\\ncyber activities and to incorporate the various subjective, material and teleological\\ncomponents that together allow identify a use of force armed in international law.",
+  "abstract": "The definition of a concept of cyber weapon is necessary for the effective implementation of the principle of prohibition of the threat and use of force in the international arena. This paper examines, first, as a general context, the contrast between the political and institutional discourse and international practice in relation to the effectiveness of this principle in the cyber environment. Secondly, this work presents the main concepts of the notion of cyber weapon made from an instrumental or material perspective. Finally, the paper proposes the adoption of a functional concept of cyber weapon capable of distinguishing those actions taking into account the versatility of cyber activities and to incorporate the various subjective, material and teleological components that together allow identify a use of force armed in international law.",
   "authors": [
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -4450,9 +5407,12 @@
    "cyberlaw"
   ],
   "projects": [],
-  "links": {},
-  "citations": 3,
-  "openAccess": false,
+  "links": {
+   "oa": "https://dialnet.unirioja.es/descarga/articulo/6029272.pdf"
+  },
+  "citations": 4,
+  "openAccess": true,
+  "scope": null,
   "id": "2016-concepto-arma-cibernetica-marco-internacional-una-aproximacion"
  },
  {
@@ -4467,21 +5427,29 @@
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Jesús E. Díaz-Verdejo",
     "orcid": "0000-0002-8424-9932",
-    "person": null
+    "openalex": "A5071465643",
+    "researcherid": "B-5372-2011",
+    "person": "jesus-esteban-diaz-verdejo"
    },
    {
     "name": "Juan Tapiador",
     "orcid": "0000-0002-4573-3967",
+    "openalex": "A5070199150",
+    "researcherid": "G-2304-2016",
     "person": null
    },
    {
     "name": "Rolando Salazar Hernández",
     "orcid": "0000-0001-5879-4083",
+    "openalex": "A5060698595",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -4494,8 +5462,9 @@
   "links": {
    "doi": "https://doi.org/10.1016/j.cose.2015.09.007"
   },
-  "citations": 28,
+  "citations": 32,
   "openAccess": false,
+  "scope": null,
   "id": "2015-automatic-generation-http-intrusion-signatures-by-selective"
  },
  {
@@ -4510,16 +5479,22 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -4540,6 +5515,7 @@
   },
   "citations": 25,
   "openAccess": true,
+  "scope": null,
   "id": "2015-multivariate-statistical-approach-anomaly-detection-lost-data"
  },
  {
@@ -4554,21 +5530,29 @@
    {
     "name": "Leovigildo Sánchez‐Casado",
     "orcid": "0000-0002-9700-3851",
+    "openalex": "A5081472542",
+    "researcherid": "N-3649-2014",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    }
   ],
@@ -4586,8 +5570,9 @@
    "doi": "https://doi.org/10.1016/j.comnet.2015.05.012",
    "oa": "http://hdl.handle.net/10481/55282"
   },
-  "citations": 37,
+  "citations": 41,
   "openAccess": true,
+  "scope": null,
   "id": "2015-model-data-forwarding-manets-lightweight-detection-malicious"
  },
  {
@@ -4602,21 +5587,29 @@
    {
     "name": "Leovigildo Sánchez‐Casado",
     "orcid": "0000-0002-9700-3851",
+    "openalex": "A5081472542",
+    "researcherid": "N-3649-2014",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Nils Aschenbruck",
     "orcid": "0000-0002-5861-8896",
+    "openalex": "A5031130703",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -4625,12 +5618,15 @@
   "lines": [
    "intrusion-detection"
   ],
-  "projects": [],
+  "projects": [
+   "manet-survivability"
+  ],
   "links": {
    "doi": "https://doi.org/10.1016/j.jnca.2015.04.008"
   },
-  "citations": 28,
+  "citations": 35,
   "openAccess": false,
+  "scope": null,
   "id": "2015-identification-contamination-zones-sinkhole-detection-manets"
  },
  {
@@ -4645,21 +5641,29 @@
    {
     "name": "Leovigildo Sánchez‐Casado",
     "orcid": "0000-0002-9700-3851",
+    "openalex": "A5081472542",
+    "researcherid": "N-3649-2014",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Nils Aschenbruck",
     "orcid": "0000-0002-5861-8896",
+    "openalex": "A5031130703",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -4668,12 +5672,15 @@
   "lines": [
    "intrusion-detection"
   ],
-  "projects": [],
+  "projects": [
+   "manet-survivability"
+  ],
   "links": {
    "doi": "https://doi.org/10.1007/978-3-662-46338-3_11"
   },
-  "citations": 5,
+  "citations": 4,
   "openAccess": false,
+  "scope": "international",
   "id": "2015-novel-collaborative-approach-sinkhole-detection-manets"
  },
  {
@@ -4688,60 +5695,47 @@
    {
     "name": "Saeed Salah",
     "orcid": "0000-0002-4525-7825",
+    "openalex": "A5083819388",
+    "researcherid": "W-4820-2017",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Jesús E. Díaz-Verdejo",
     "orcid": "0000-0002-8424-9932",
-    "person": null
+    "openalex": "A5071465643",
+    "researcherid": "B-5372-2011",
+    "person": "jesus-esteban-diaz-verdejo"
    },
    {
     "name": "Leovigildo Sánchez‐Casado",
     "orcid": "0000-0002-9700-3851",
+    "openalex": "A5081472542",
+    "researcherid": "N-3649-2014",
     "person": null
    }
   ],
   "doi": "10.1007/s10922-014-9340-6",
   "openalex": "W1975784118",
-  "lines": [],
-  "projects": [],
+  "lines": [
+   "intrusion-detection"
+  ],
+  "projects": [
+   "manet-survivability"
+  ],
   "links": {
    "doi": "https://doi.org/10.1007/s10922-014-9340-6"
   },
-  "citations": 20,
+  "citations": 21,
   "openAccess": false,
+  "scope": null,
   "id": "2015-model-incident-tickets-correlation-network-management"
- },
- {
-  "title": "Mapelli Marchena, Clara: El modelo penal de la Unión Europea",
-  "year": 2015,
-  "date": "2015-01-01",
-  "type": "journal-article",
-  "venue": "Revista de Derecho Comunitario Europeo",
-  "publisher": "Center for Political and Constitutional Studies",
-  "abstract": null,
-  "authors": [
-   {
-    "name": "Margarita Robles Carrillo",
-    "orcid": "0000-0002-6324-4665",
-    "person": "margarita-robles-carrillo"
-   }
-  ],
-  "doi": null,
-  "openalex": "W1409324167",
-  "lines": [
-   "cyberlaw"
-  ],
-  "projects": [],
-  "links": {},
-  "citations": 0,
-  "openAccess": false,
-  "id": "2015-mapelli-marchena-clara-modelo-penal-union-europea"
  },
  {
   "title": "Las fuerzas armadas ante el reto de la ciberseguridad",
@@ -4755,6 +5749,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -4765,6 +5761,7 @@
   "links": {},
   "citations": 1,
   "openAccess": false,
+  "scope": null,
   "id": "2015-las-fuerzas-armadas-ante-reto-ciberseguridad"
  },
  {
@@ -4779,6 +5776,8 @@
    {
     "name": "Margarita Robles Carrillo",
     "orcid": "0000-0002-6324-4665",
+    "openalex": "A5086534474",
+    "researcherid": null,
     "person": "margarita-robles-carrillo"
    }
   ],
@@ -4789,33 +5788,10 @@
   ],
   "projects": [],
   "links": {},
-  "citations": 5,
+  "citations": 7,
   "openAccess": false,
+  "scope": null,
   "id": "2015-ciberespacio-ciberseguridad-consideraciones-sobre-necesidad-un-modelo"
- },
- {
-  "title": "El acoso: una perspectiva internacional",
-  "year": 2015,
-  "date": "2015-01-01",
-  "type": "book-chapter",
-  "venue": "Dialnet (Universidad de la Rioja)",
-  "publisher": "Universidad de La Rioja",
-  "abstract": null,
-  "authors": [
-   {
-    "name": "Margarita Robles Carrillo",
-    "orcid": "0000-0002-6324-4665",
-    "person": "margarita-robles-carrillo"
-   }
-  ],
-  "doi": null,
-  "openalex": "W2270872018",
-  "lines": [],
-  "projects": [],
-  "links": {},
-  "citations": 1,
-  "openAccess": false,
-  "id": "2015-acoso-una-perspectiva-internacional"
  },
  {
   "title": "Protocolo para la notificación y alerta de eventos de seguridad en redes ad-hoc",
@@ -4829,22 +5805,30 @@
    {
     "name": "Leovigildo Sánchez‐Casado",
     "orcid": "0000-0002-9700-3851",
+    "openalex": "A5081472542",
+    "researcherid": "N-3649-2014",
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Pablo Garrido Sánchez",
     "orcid": null,
+    "openalex": "A5003404393",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Pedro García Teodoro",
-    "orcid": null,
-    "person": null
+    "orcid": "0000-0001-6766-1936",
+    "openalex": "A5108396032",
+    "researcherid": null,
+    "person": "pedro-garcia-teodoro"
    }
   ],
   "doi": null,
@@ -4856,6 +5840,7 @@
   "links": {},
   "citations": 1,
   "openAccess": false,
+  "scope": null,
   "id": "2014-protocolo-para-notificacion-alerta-eventos-seguridad-redes"
  },
  {
@@ -4870,21 +5855,29 @@
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Leovigildo Sánchez‐Casado",
     "orcid": "0000-0002-9700-3851",
+    "openalex": "A5081472542",
+    "researcherid": "N-3649-2014",
     "person": null
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -4899,6 +5892,7 @@
   },
   "citations": 0,
   "openAccess": false,
+  "scope": null,
   "id": "2014-analysis-modelling-resources-shared-bittorrent-network"
  },
  {
@@ -4913,26 +5907,36 @@
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Moritz Steiner",
-    "orcid": null,
+    "orcid": "0009-0008-3836-5458",
+    "openalex": "A5072511742",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Davide Balzarotti",
     "orcid": "0000-0001-5957-6213",
+    "openalex": "A5002025561",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -4947,6 +5951,7 @@
   },
   "citations": 14,
   "openAccess": false,
+  "scope": null,
   "id": "2014-resource-monitoring-detection-parasite-p2p-botnets"
  },
  {
@@ -4961,21 +5966,29 @@
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Jesús E. Díaz-Verdejo",
     "orcid": "0000-0002-8424-9932",
-    "person": null
+    "openalex": "A5071465643",
+    "researcherid": "B-5372-2011",
+    "person": "jesus-esteban-diaz-verdejo"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -4990,8 +6003,9 @@
   "links": {
    "doi": "https://doi.org/10.1109/infcomw.2014.6849282"
   },
-  "citations": 65,
+  "citations": 64,
   "openAccess": false,
+  "scope": "international",
   "id": "2014-tackling-big-data-4-vs-anomaly-detection"
  },
  {
@@ -5006,16 +6020,22 @@
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Leovigildo Sánchez‐Casado",
     "orcid": "0000-0002-9700-3851",
+    "openalex": "A5081472542",
+    "researcherid": "N-3649-2014",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -5030,6 +6050,7 @@
   },
   "citations": 9,
   "openAccess": false,
+  "scope": null,
   "id": "2014-taxonomy-holistic-detection-security-attacks-manets"
  },
  {
@@ -5044,22 +6065,30 @@
    {
     "name": "Leovigildo Sánchez‐Casado",
     "orcid": "0000-0002-9700-3851",
+    "openalex": "A5081472542",
+    "researcherid": "N-3649-2014",
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Jesús E. Díaz-Verdejo",
     "orcid": "0000-0002-8424-9932",
-    "person": null
+    "openalex": "A5071465643",
+    "researcherid": "B-5372-2011",
+    "person": "jesus-esteban-diaz-verdejo"
    }
   ],
   "doi": "10.1201/b16754-18",
@@ -5076,33 +6105,8 @@
   },
   "citations": 7,
   "openAccess": true,
+  "scope": null,
   "id": "2014-defenses-against-packet-dropping-attacks-wireless-multihop"
- },
- {
-  "title": "El principio de jurisdicción universal: estado actual y perspectivas de evolución",
-  "year": 2014,
-  "date": "2014-01-01",
-  "type": "journal-article",
-  "venue": "Dialnet (Universidad de la Rioja)",
-  "publisher": "Universidad de La Rioja",
-  "abstract": "El principio de JU es una categoría jurídica controvertida que, en los últimos años, avanza en una doble y opuesta dirección: de un lado, la incorporación y consolidación progresivas de este principio en los ordenamientos jurídicos internos y, de otro, la restricción y paulatina desnaturalización de la JU en otros sistemas de Derecho interno. En esta segunda dirección apuntan varios datos: las reformas normativas dirigidas a limitar y controlar el ejercicio de la JU, los obstáculos normativos y jurisprudenciales derivados de las inmunidades reconocidas en Derecho internacional, los efectos de los mecanismos de justicia transicional y la interferencia de la política. En la primera dirección, el progreso de la JU se advierte mediante un cambio de perspectiva dirigido a obtener una comprensión global del fenómeno, marcada por la progresiva universalización y regionalización de la JU, que son conditio sine qua non para dotar de la necesaria legitimación a este mecanismo de lucha contra la criminalidad. Desde esta perspectiva se aprecia un cambio de paradigma que, frente a retrocesos puntuales como la reforma en España, evidencia los avances de la JU y un compromiso más amplio en la lucha contra la impunidad.",
-  "authors": [
-   {
-    "name": "Margarita Robles Carrillo",
-    "orcid": "0000-0002-6324-4665",
-    "person": "margarita-robles-carrillo"
-   }
-  ],
-  "doi": null,
-  "openalex": "W96239857",
-  "lines": [
-   "cyberlaw"
-  ],
-  "projects": [],
-  "links": {},
-  "citations": 12,
-  "openAccess": false,
-  "id": "2014-principio-jurisdiccion-universal-estado-actual-perspectivas-evolucion"
  },
  {
   "title": "A Multiagent Self-healing System against Security Incidents in MANETs",
@@ -5116,16 +6120,22 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -5140,31 +6150,35 @@
   },
   "citations": 6,
   "openAccess": false,
+  "scope": "international",
   "id": "2014-multiagent-self-healing-system-against-security-incidents"
  },
  {
-  "title": "El concepto de acoso en el derecho de la Unión Europea",
+  "title": "Highlights of practical applications of heterogeneous multi-agent systems",
   "year": 2014,
-  "date": "2014-01-01",
-  "type": "journal-article",
-  "venue": "Revista de Derecho Comunitario Europeo",
-  "publisher": "Center for Political and Constitutional Studies",
-  "abstract": "Harassment is a relatively new legal category that is incorporated into the framework of the EU since the early eighties and, since then, it is the subject since then of a continuous process of defining and reformulation. That process begins with the adoption of some legislative acts of the Council and the Commission that introduce a broad and imprecise concept of harassment. The normative concept of harassment is defined from 2000 through two channels: first, EU directives establish a concept of sexual harassment and other of harassment; and second, European officials and servants legislation provides a concept of psychological harassment and other of sexual harassment. The jurisprudential definition has led to a progressive objectivation of the concept of harassment and towards a conciliatory interpretation of the various normative concepts. However, the absence of a single or uniform concept is a serious and grave obstacle to ensure effective legal protection against this phenomenon.",
+  "date": null,
+  "type": "book",
+  "venue": "Communications in Computer and Information Science",
+  "publisher": null,
+  "abstract": null,
   "authors": [
    {
-    "name": "Margarita Robles Carrillo",
-    "orcid": "0000-0002-6324-4665",
-    "person": "margarita-robles-carrillo"
+    "name": "Pedro García Teodoro",
+    "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
+    "person": "pedro-garcia-teodoro"
    }
   ],
   "doi": null,
-  "openalex": "W1881032560",
+  "openalex": null,
   "lines": [],
   "projects": [],
   "links": {},
-  "citations": 4,
+  "citations": 0,
   "openAccess": false,
-  "id": "2014-concepto-acoso-derecho-union-europea"
+  "scope": null,
+  "id": "2014-highlights-practical-applications-heterogeneous-multi-agent-systems"
  },
  {
   "title": "Survey and taxonomy of botnet research through life-cycle",
@@ -5178,16 +6192,22 @@
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -5200,8 +6220,9 @@
   "links": {
    "doi": "https://doi.org/10.1145/2501654.2501659"
   },
-  "citations": 131,
+  "citations": 141,
   "openAccess": false,
+  "scope": null,
   "id": "2013-survey-taxonomy-botnet-research-through-life-cycle"
  },
  {
@@ -5216,22 +6237,30 @@
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Pablo Padilla",
     "orcid": "0000-0002-4874-6106",
-    "person": null
+    "openalex": "A5020374660",
+    "researcherid": "E-1010-2012",
+    "person": "pablo-padilla-de-la-torre"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Jesús E. Díaz-Verdejo",
     "orcid": "0000-0002-8424-9932",
-    "person": null
+    "openalex": "A5071465643",
+    "researcherid": "B-5372-2011",
+    "person": "jesus-esteban-diaz-verdejo"
    }
   ],
   "doi": "10.1016/j.comnet.2013.06.006",
@@ -5246,6 +6275,7 @@
   },
   "citations": 14,
   "openAccess": false,
+  "scope": null,
   "id": "2013-generalizable-dynamic-flow-pairing-method-traffic-classification"
  },
  {
@@ -5260,17 +6290,23 @@
    {
     "name": "Saeed Salah",
     "orcid": "0000-0002-4525-7825",
+    "openalex": "A5083819388",
+    "researcherid": "W-4820-2017",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Jesús E. Díaz-Verdejo",
     "orcid": "0000-0002-8424-9932",
-    "person": null
+    "openalex": "A5071465643",
+    "researcherid": "B-5372-2011",
+    "person": "jesus-esteban-diaz-verdejo"
    }
   ],
   "doi": "10.1016/j.comnet.2012.10.022",
@@ -5278,12 +6314,15 @@
   "lines": [
    "intrusion-detection"
   ],
-  "projects": [],
+  "projects": [
+   "manet-survivability"
+  ],
   "links": {
    "doi": "https://doi.org/10.1016/j.comnet.2012.10.022"
   },
-  "citations": 179,
+  "citations": 188,
   "openAccess": false,
+  "scope": null,
   "id": "2013-model-based-survey-alert-correlation-techniques"
  },
  {
@@ -5298,21 +6337,29 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Fernando Pulido-Pulido",
     "orcid": null,
+    "openalex": "A5009415362",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -5327,6 +6374,7 @@
   },
   "citations": 9,
   "openAccess": false,
+  "scope": null,
   "id": "2013-tampered-data-recovery-wsns-through-dynamic-pca"
  },
  {
@@ -5341,16 +6389,22 @@
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -5366,6 +6420,7 @@
   },
   "citations": 2,
   "openAccess": false,
+  "scope": "international",
   "id": "2013-stochastic-traffic-identification-security-management-edonkey-protocol"
  },
  {
@@ -5380,16 +6435,22 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -5400,10 +6461,12 @@
   ],
   "projects": [],
   "links": {
-   "doi": "https://doi.org/10.1007/978-3-642-38073-0_34"
+   "doi": "https://doi.org/10.1007/978-3-642-38073-0_34",
+   "oa": "https://doi.org/10.1007/978-3-642-38073-0-34"
   },
   "citations": 1,
   "openAccess": false,
+  "scope": "international",
   "id": "2013-security-response-approach-based-deployment-mobile-agents-2"
  },
  {
@@ -5418,16 +6481,22 @@
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -5438,10 +6507,12 @@
   ],
   "projects": [],
   "links": {
-   "doi": "https://doi.org/10.1007/978-3-642-38073-0_16"
+   "doi": "https://doi.org/10.1007/978-3-642-38073-0_16",
+   "oa": "https://doi.org/10.1007/978-3-642-38073-0-16"
   },
   "citations": 4,
   "openAccess": false,
+  "scope": "international",
   "id": "2013-security-response-approach-based-deployment-mobile-agents"
  },
  {
@@ -5456,21 +6527,29 @@
    {
     "name": "Leovigildo Sánchez‐Casado",
     "orcid": "0000-0002-9700-3851",
+    "openalex": "A5081472542",
+    "researcherid": "N-3649-2014",
     "person": null
    },
    {
     "name": "Rafael Alejandro Rodríguez-Gómez",
     "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
     "person": null
    },
    {
     "name": "Roberto Magán‐Carrión",
     "orcid": "0000-0002-7744-7308",
+    "openalex": "A5085366817",
+    "researcherid": "T-4700-2017",
     "person": "roberto-magan-carrion"
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    }
   ],
@@ -5483,88 +6562,10 @@
   "links": {
    "doi": "https://doi.org/10.1007/978-3-642-40597-6_1"
   },
-  "citations": 25,
+  "citations": 27,
   "openAccess": false,
+  "scope": "international",
   "id": "2013-neta-evaluating-effects-network-attacks-manets-as"
- },
- {
-  "title": "Los sistemas regionales de protección de la mujer y la infancia",
-  "year": 2013,
-  "date": "2013-01-01",
-  "type": "book-chapter",
-  "venue": "Dialnet (Universidad de la Rioja)",
-  "publisher": "Universidad de La Rioja",
-  "abstract": null,
-  "authors": [
-   {
-    "name": "Margarita Robles Carrillo",
-    "orcid": "0000-0002-6324-4665",
-    "person": "margarita-robles-carrillo"
-   }
-  ],
-  "doi": null,
-  "openalex": "W2800067720",
-  "lines": [],
-  "projects": [],
-  "links": {},
-  "citations": 0,
-  "openAccess": false,
-  "id": "2013-los-sistemas-regionales-proteccion-mujer-infancia"
- },
- {
-  "title": "ENFOQUE INTEGRAL DE LAS PERSPECTIVAS DE GÉNERO EN OPERACIONES",
-  "year": 2013,
-  "date": "2013-01-01",
-  "type": "book",
-  "venue": "Virtual Defense Library (Ministerio de Defensa)",
-  "publisher": "Ministerio de Defensa",
-  "abstract": null,
-  "authors": [
-   {
-    "name": "Fernando García",
-    "orcid": null,
-    "person": null
-   },
-   {
-    "name": "Margarita Robles Carrillo",
-    "orcid": "0000-0002-6324-4665",
-    "person": "margarita-robles-carrillo"
-   }
-  ],
-  "doi": null,
-  "openalex": "W2888923347",
-  "lines": [],
-  "projects": [],
-  "links": {},
-  "citations": 0,
-  "openAccess": false,
-  "id": "2013-enfoque-integral-las-perspectivas-genero-operaciones"
- },
- {
-  "title": "La acción de la ONU en materia de género, infancia y seguridad",
-  "year": 2013,
-  "date": "2013-01-01",
-  "type": "book-chapter",
-  "venue": "Dialnet (Universidad de la Rioja)",
-  "publisher": "Universidad de La Rioja",
-  "abstract": null,
-  "authors": [
-   {
-    "name": "Margarita Robles Carrillo",
-    "orcid": "0000-0002-6324-4665",
-    "person": "margarita-robles-carrillo"
-   }
-  ],
-  "doi": null,
-  "openalex": "W2798067109",
-  "lines": [
-   "cyberlaw"
-  ],
-  "projects": [],
-  "links": {},
-  "citations": 0,
-  "openAccess": false,
-  "id": "2013-accion-onu-materia-genero-infancia-seguridad"
  },
  {
   "title": "An Efficient Cross-Layer Approach for Malicious Packet Dropping Detection in MANETs",
@@ -5578,16 +6579,22 @@
    {
     "name": "Leovigildo Sánchez‐Casado",
     "orcid": "0000-0002-9700-3851",
+    "openalex": "A5081472542",
+    "researcherid": "N-3649-2014",
     "person": null
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -5600,8 +6607,9 @@
   "links": {
    "doi": "https://doi.org/10.1109/trustcom.2012.75"
   },
-  "citations": 21,
+  "citations": 19,
   "openAccess": false,
+  "scope": "international",
   "id": "2012-efficient-cross-layer-approach-malicious-packet-dropping"
  },
  {
@@ -5616,31 +6624,43 @@
    {
     "name": "Pablo Padilla",
     "orcid": "0000-0002-4874-6106",
-    "person": null
+    "openalex": "A5020374660",
+    "researcherid": "E-1010-2012",
+    "person": "pablo-padilla-de-la-torre"
    },
    {
     "name": "José Camacho",
     "orcid": "0000-0001-9804-8122",
-    "person": null
+    "openalex": "A5022501133",
+    "researcherid": "D-9969-2012",
+    "person": "jose-camacho-paez"
    },
    {
     "name": "Gabriel Maciá‐Fernández",
     "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
     "person": "gabriel-macia-fernandez"
    },
    {
     "name": "Jesús E. Díaz-Verdejo",
     "orcid": "0000-0002-8424-9932",
-    "person": null
+    "openalex": "A5071465643",
+    "researcherid": "B-5372-2011",
+    "person": "jesus-esteban-diaz-verdejo"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    },
    {
     "name": "Carlos Gómez‐Calero",
     "orcid": null,
+    "openalex": "A5048897099",
+    "researcherid": null,
     "person": null
    }
   ],
@@ -5653,8 +6673,9 @@
   "links": {
    "doi": "https://doi.org/10.1007/s11277-012-0676-5"
   },
-  "citations": 18,
+  "citations": 16,
   "openAccess": false,
+  "scope": null,
   "id": "2012-influence-propagation-channel-performance-energy-efficient-geographic"
  },
  {
@@ -5669,16 +6690,22 @@
    {
     "name": "F. J. Salcedo-Campos",
     "orcid": null,
+    "openalex": "A5005615465",
+    "researcherid": null,
     "person": null
    },
    {
     "name": "Jesús E. Díaz-Verdejo",
     "orcid": "0000-0002-8424-9932",
-    "person": null
+    "openalex": "A5071465643",
+    "researcherid": "B-5372-2011",
+    "person": "jesus-esteban-diaz-verdejo"
    },
    {
     "name": "Pedro García‐Teodoro",
     "orcid": "0000-0001-6766-1936",
+    "openalex": "A5005706756",
+    "researcherid": null,
     "person": "pedro-garcia-teodoro"
    }
   ],
@@ -5691,85 +6718,59 @@
   },
   "citations": 18,
   "openAccess": false,
+  "scope": null,
   "id": "2012-segmental-parameterisation-statistical-modelling-e-mail-headers"
  },
  {
-  "title": "Mujer, paz y seguridad en la ONU",
-  "year": 2012,
-  "date": "2012-01-01",
-  "type": "book-chapter",
-  "venue": "Dialnet (Universidad de la Rioja)",
-  "publisher": "Universidad de La Rioja",
+  "title": "Extracting user web browsing patterns from non-content network traces: The online advertising case study",
+  "year": 2011,
+  "date": "2011-10-31",
+  "type": "journal-article",
+  "venue": "Computer Networks",
+  "publisher": "Elsevier BV",
   "abstract": null,
   "authors": [
    {
-    "name": "Margarita Robles Carrillo",
-    "orcid": "0000-0002-6324-4665",
-    "person": "margarita-robles-carrillo"
-   }
-  ],
-  "doi": null,
-  "openalex": "W2244358201",
-  "lines": [],
-  "projects": [],
-  "links": {},
-  "citations": 0,
-  "openAccess": false,
-  "id": "2012-mujer-paz-seguridad-onu"
- },
- {
-  "title": "La integración de la perspectiva de género en el análisis de los conflictos armados y la seguridad",
-  "year": 2012,
-  "date": "2012-01-01",
-  "type": "other",
-  "venue": "Cuadernos de estrategia",
-  "publisher": null,
-  "abstract": null,
-  "authors": [
+    "name": "Gabriel Maciá‐Fernández",
+    "orcid": "0000-0001-9256-453X",
+    "openalex": "A5070751422",
+    "researcherid": "C-6858-2012",
+    "person": "gabriel-macia-fernandez"
+   },
    {
-    "name": "Beatriz Frieyro de Lara",
-    "orcid": "0000-0003-1940-7284",
+    "name": "Yong Wang",
+    "orcid": "0000-0002-5540-020X",
+    "openalex": "A5100424456",
+    "researcherid": null,
     "person": null
    },
    {
-    "name": "Margarita Robles Carrillo",
-    "orcid": "0000-0002-6324-4665",
-    "person": "margarita-robles-carrillo"
-   }
-  ],
-  "doi": null,
-  "openalex": "W147306684",
-  "lines": [],
-  "projects": [],
-  "links": {},
-  "citations": 12,
-  "openAccess": false,
-  "id": "2012-integracion-perspectiva-genero-analisis-los-conflictos-armados"
- },
- {
-  "title": "GÉNERO, CONFLICTOS ARMADOS Y SEGURIDAD La asesoría de género en operaciones",
-  "year": 2012,
-  "date": "2012-01-01",
-  "type": "book",
-  "venue": "Virtual Defense Library (Ministerio de Defensa)",
-  "publisher": "Ministerio de Defensa",
-  "abstract": "Genero, conflictos y seguridad. La asesoria de genero en operaciones, es el titulo del libro coordinado profesora de Derecho Internacional Publico y Relaciones Internacionales de UGR Margarita Robles Carrillo y publicado por Editorial Universidad de Granada (eug), en coleccion Biblioteca Conde de Tendilla, que patrocina el Centro Mixto UGR-MADOC.\nLa lucha contra violencia sexual en los conflictos armados y el aumento de participacion de mujer en los procesos de pacificacion son objetivos prioritarios del Consejo de Seguridad de Naciones Unidas (Resolucion 1325, ano 2000) en lo que a relacion entre genero y seguridad internacional se refiere. El modelo de segurizacion del genero desarrollado sobre esa base introduce --a decir de los responsables de este libro-- novedades en el analisis de tipologia y de los actores de los conflictos, incorpora nuevas perspectivas y posibilidades y facilita cambios vinculados a accion de jurisdiccion penal internacional, los principios de intervencion humanitaria y responsabilidad de proteger. En particular, supone la aparicion del concepto de asesoria de genero en el ambito militar y en escenarios de conflictos como objeto de estudio y valoracion.\nGenero, conflictos y seguridad. La asesoria de genero en operaciones es el resultado del compromiso asumido en investigacion y formacion sobre genero, conflictos armados y seguridad por el Centro Mixto Universidad de Granada-Mando de Adiestramiento y Doctrina (MADOC) del Ejercito de Tierra, compromiso ya materializado, por otra parte, con actividades como los cursos impartidos tanto en el Centro Mediterraneo de UGR como otros para completar formacion del personal de las Fuerzas Armadas.\nEl volumen, de 525 paginas, se divide en cuatro grandes capitulos: I. Genero y conflictos armados, II. Genero y seguridad, III. La asesoria de genero en el ambito militar y IV. Genero y asesoria de genero en escenarios de conflicto. En ellos se reunen aportaciones de especialistas que en los dos ultimos anos han participado en las actividades realizadas por el MADOC sobre perspectiva de genero en el contexto de los conflictos, seguridad y las fuerzas armadas.\nEn realidad, historia de humanidad es, --senala coordinadora, Margarita Robles Castillo-- lamentablemente tambien, historia de los conflictos armados y, en tiempos mas recientes, esta marcada por busqueda de paz y de seguridad internacional como objetivo comun y compartido de sociedad internacional en su conjunto.",
-  "authors": [
+    "name": "Rafael Alejandro Rodríguez-Gómez",
+    "orcid": "0000-0001-7159-8706",
+    "openalex": "A5054166018",
+    "researcherid": "L-7570-2014",
+    "person": null
+   },
    {
-    "name": "Margarita Robles Carrillo",
-    "orcid": "0000-0002-6324-4665",
-    "person": "margarita-robles-carrillo"
+    "name": "Aleksandar Kuzmanovic",
+    "orcid": "0000-0003-2622-6019",
+    "openalex": "A5045865983",
+    "researcherid": null,
+    "person": null
    }
   ],
-  "doi": null,
-  "openalex": "W41347196",
+  "doi": "10.1016/j.comnet.2011.10.012",
+  "openalex": "W2157244562",
   "lines": [
    "cyberlaw"
   ],
   "projects": [],
-  "links": {},
-  "citations": 4,
+  "links": {
+   "doi": "https://doi.org/10.1016/j.comnet.2011.10.012"
+  },
+  "citations": 8,
   "openAccess": false,
-  "id": "2012-genero-conflictos-armados-seguridad-asesoria-genero-operaciones"
+  "scope": null,
+  "id": "2011-extracting-user-web-browsing-patterns-from-non"
  }
 ]

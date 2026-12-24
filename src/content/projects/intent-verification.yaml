@@ -1,9 +1,8 @@
 # Fuente: https://produccioncientifica.ugr.es/proyectos/1383301/detalle
-# Título oficial en español; el inglés es traducción → revisar.
 # TODO: summary / description (el portal no trae resumen). Líneas asignadas por el título → confirmar.
 title:
-  en: Intent verification and intelligent logic generation for automated actions against network and system security threats
   es: Verificación de intenciones y generación de lógica inteligente para acciones automatizadas contra amenazas a la seguridad de redes y sistemas
+acronym: VIGILANT
 type: research
 code: PID2024-161902OB-I00
 funder: Agencia Estatal de Investigación (MICIU/AEI)
@@ -18,6 +17,7 @@ members:
 - gabriel-macia-fernandez
 - jose-antonio-gomez-hernandez
 - irene-gosalvez-white
+- carlota-de-la-vega-soriano
 featured: true
 grantIds:
 - PID2024-161902OB-I00

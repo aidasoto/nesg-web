@@ -8,7 +8,25 @@ short:
   es: "Análisis de vulnerabilidades de seguridad, hacking ético y análisis forense digital."
 description:
   en: |
-    TODO: long description (to be written by the group).
+    This line covers the offensive and forensic side of security. Its main topics are:
+
+    - Methodologies and fingerprinting
+    - Exploitation techniques
+    - Ethical hacking training
+    - Malware analysis and reverse engineering
+    - Privacy
+    - Digital forensics tools
+
+    The group leads the HACKIIT team, which takes part in CTF competitions.
   es: |
-    TODO: descripción larga (a redactar por el grupo).
+    Esta línea cubre la vertiente ofensiva y forense de la seguridad. Sus temas principales son:
+
+    - Metodologías y fingerprinting
+    - Técnicas de explotación
+    - Formación en hacking ético
+    - Análisis de malware e ingeniería inversa
+    - Privacidad
+    - Herramientas de análisis forense digital
+
+    El grupo lidera el equipo HACKIIT, que participa en competiciones CTF.
 keywords: [vulnerabilit, penetration test, forensic, honeypot, honeyfile, exploit, ethical hacking, fraud]

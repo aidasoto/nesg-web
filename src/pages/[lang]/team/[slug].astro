@@ -12,20 +12,20 @@ import BarList from '@/components/charts/BarList.astro';
 import Timeline from '@/components/charts/Timeline.astro';
 import { l, langs, localize, md, useTranslations } from '@/i18n/utils';
 import type { Lang } from '@/i18n/ui';
-import { getPeople, getProjects, getPublications, neighbours, projectStatus, projectsByPerson, pubsByPerson } from '@/lib/data';
+import { getAllPeople, getProjects, getPublications, neighbours, projectStatus, projectsByPerson, pubsByPerson } from '@/lib/data';
 
 export async function getStaticPaths() {
-  const people = await getPeople();
+  const people = await getAllPeople();
   return langs.flatMap((lang) => people.map((person) => ({ params: { lang, slug: person.id }, props: { person } })));
 }
 const { person } = Astro.props;
 const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 const d = person.data;
-const [people, lines, projects, pubs] = await Promise.all([getPeople(), getEntries(d.lines), getProjects(), getPublications()]);
+const [people, lines, projects, pubs] = await Promise.all([getAllPeople(), getEntries(d.lines), getProjects(), getPublications()]);
 const myProjects = projectsByPerson(projects, person.id);
 const myPubs = pubsByPerson(pubs, person.id);
-const nb = neighbours(people, person.id);
+const nb = neighbours(people.filter((p) => p.data.active === d.active), person.id);
 
 // Cifras
 const citations = myPubs.reduce((s, p) => s + p.data.citations, 0);
@@ -39,7 +39,7 @@ for (const p of myPubs) for (const a of p.data.authors) if (a.person && a.person
 const coRows = [...co.entries()].filter(([id]) => byId.has(id)).sort((a, b) => b[1] - a[1]).slice(0, 6)
   .map(([id, n]) => ({ label: byId.get(id)!.data.name, value: n, href: l(lang, `/team/${id}/`) }));
 
-const links = Object.entries({ ORCID: d.orcid && `https://orcid.org/${d.orcid}`, Web: d.links.web, 'Google Scholar': d.links.scholar, DBLP: d.links.dblp, GitHub: d.links.github, LinkedIn: d.links.linkedin }).filter(([, v]) => v) as [string, string][];
+const links = Object.entries({ ORCID: d.orcid && `https://orcid.org/${d.orcid}`, OpenAlex: d.openalex && `https://openalex.org/authors/${d.openalex}`, ResearcherID: d.researcherid && `https://www.webofscience.com/wos/author/rid/${d.researcherid}`, Web: d.links.web, 'Google Scholar': d.links.scholar, DBLP: d.links.dblp, GitHub: d.links.github, LinkedIn: d.links.linkedin }).filter(([, v]) => v) as [string, string][];
 const initials = d.name.split(' ').filter((w) => w.length > 2).map((w) => w[0]).slice(0, 2).join('');
 
 const jsonLd = {
@@ -68,7 +68,7 @@ const jsonLd = {
         {d.photo ? <Image src={d.photo} alt={d.name} width={320} height={320} /> : <span aria-hidden="true">{initials}</span>}
       </div>
       <div class="ph__id">
-        <p class="kicker kicker--accent">{t(`team.${d.role}`)} · ID/{person.id}</p>
+        <p class="kicker kicker--accent">{d.active ? t(`team.${d.role}`) : t('team.alumni')} · ID/{person.id}</p>
         <h1>{d.name}</h1>
         {d.position && <p class="ph__pos">{localize(d.position, lang)}</p>}
         <dl class="spec">

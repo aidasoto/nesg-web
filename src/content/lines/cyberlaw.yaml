@@ -8,7 +8,17 @@ short:
   es: "Aspectos jurídicos, regulatorios y de gobernanza de la ciberseguridad y el ciberespacio."
 description:
   en: |
-    TODO: long description (to be written by the group).
+    This line analyses international and European regulation applicable to cyberspace. Its main areas are:
+
+    - Network and information systems security
+    - Cybersecurity
+    - Data protection
+    - Internet governance
   es: |
-    TODO: descripción larga (a redactar por el grupo).
+    Esta línea analiza la normativa internacional y europea aplicable al ciberespacio. Sus áreas principales son:
+
+    - Seguridad de redes y sistemas de información
+    - Ciberseguridad
+    - Protección de datos
+    - Gobernanza de Internet
 keywords: [cyberlaw, cyberspace, international law, data protection, gdpr, regulation, governance, cyber defence, cybersecurity law, sovereignty]

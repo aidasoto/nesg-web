@@ -8,7 +8,17 @@ short:
   es: "Detección de intrusos y anomalías en sistemas en red, botnets, mecanismos de reacción y tolerancia."
 description:
   en: |
-    TODO: long description (to be written by the group).
+    This line studies how to detect and counter attacks on networked systems. Its main topics are:
+
+    - Behaviour modelling and classification
+    - Anomaly detection
+    - Malware detection and classification
+    - Countermeasures and response mechanisms
   es: |
-    TODO: descripción larga (a redactar por el grupo).
+    Esta línea estudia cómo detectar y contrarrestar ataques contra sistemas en red. Sus temas principales son:
+
+    - Modelado y clasificación del comportamiento
+    - Detección de anomalías
+    - Detección y clasificación de malware
+    - Contramedidas y mecanismos de respuesta
 keywords: [intrusion, anomaly detection, botnet, denial of service, ddos, manet, ad hoc network, survivab, tolerance, malware, ransomware, network security]

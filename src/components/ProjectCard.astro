@@ -16,7 +16,7 @@ const d = project.data;
 const status = projectStatus(project);
 const title = localize(d.title, lang);
 const es = lang === 'es';
-const period = `${d.start.getFullYear()}–${d.end?.getFullYear() ?? ''}`;
+const period = d.start || d.end ? `${d.start?.getFullYear() ?? ''}–${d.end?.getFullYear() ?? ''}` : '—';
 ---
 
 <a class="card pcard" href={l(lang, `/projects/${project.id}/`)} data-type={d.type} data-status={status}>

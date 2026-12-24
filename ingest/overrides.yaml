@@ -2,8 +2,26 @@
 # Las publicaciones se identifican por DOI ("10.1234/abc") o id de OpenAlex ("W123...").
 
 # Falsos positivos (homónimos, trabajos que no son del grupo...)
-exclude: []
-#  - 10.0000/falso-positivo
+exclude:
+  - W3045505346
+  - W3127210581
+  - W2912930108
+  - W2740912965
+  - W1409324167
+  - W2270872018
+  - 10.1093/obo/9780199796953-0054
+  - W96239857
+  - W1881032560
+  - W2800067720
+  - W2888923347
+  - W2798067109
+  - W2244358201
+  - W147306684
+  - W41347196
+  - 'El modelo de la ONU en materia de género y seguridad'
+  - 'Mapelli Marchena, Clara: El modelo penal de la Unión Europea (reseña)'
+  - 'The concept of harassment in the law of the European Union,La notion de harcélement dans le droit de l’Union Européenne,El concepto de acoso en el derecho de la Unión Europea'
+  - 'Los convenios regionales en materia de protección frente a la violencia de género'
 
 # Mapear autores de OpenAlex a miembros cuando no tienen ORCID en el paper
 # (id de autor de OpenAlex → id de persona en src/content/people)
