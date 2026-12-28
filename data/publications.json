@@ -867,7 +867,7 @@
   "links": {
    "pdf": "https://www.revistaladi.com.ar/index.php/revista-ladi/article/download/124/103"
   },
-  "citations": 1,
+  "citations": 2,
   "openAccess": true,
   "scope": null,
   "id": "2025-amenaza-uso-fuerza-traves-del-ciberespacio-un"
@@ -916,7 +916,7 @@
   "links": {
    "doi": "https://doi.org/10.1007/978-3-031-75016-8_12"
   },
-  "citations": 5,
+  "citations": 6,
   "openAccess": false,
   "scope": "international",
   "id": "2024-exploring-use-llms-understand-network-traces"
@@ -948,7 +948,7 @@
    "doi": "https://doi.org/10.17103/reei.39.07",
    "oa": "https://reei.tirant.com/reei/article/download/2989/2737"
   },
-  "citations": 37,
+  "citations": 38,
   "openAccess": true,
   "scope": null,
   "id": "2024-gobernanza-inteligencia-artificial-contexto-parametros-generales"
@@ -1107,7 +1107,7 @@
    "doi": "https://doi.org/10.1093/ijlit/eaae019",
    "pdf": "https://academic.oup.com/ijlit/article-pdf/doi/10.1093/ijlit/eaae019/59183064/eaae019.pdf"
   },
-  "citations": 87,
+  "citations": 91,
   "openAccess": true,
   "scope": null,
   "id": "2024-digital-identity-approach-its-nature-concept-functionalities"
@@ -1296,7 +1296,7 @@
    "doi": "https://doi.org/10.3390/s24020479",
    "pdf": "https://www.mdpi.com/1424-8220/24/2/479/pdf?version=1705061423"
   },
-  "citations": 23,
+  "citations": 24,
   "openAccess": true,
   "scope": null,
   "id": "2024-methodology-detection-contaminated-training-datasets-machine-learning"
@@ -1551,7 +1551,7 @@
    "doi": "https://doi.org/10.21202/jdtl.2023.29",
    "pdf": "https://www.lawjournal.digital/jour/article/download/236/53"
   },
-  "citations": 55,
+  "citations": 56,
   "openAccess": true,
   "scope": null,
   "id": "2023-sovereignty-vs-digital-sovereignty"
@@ -2946,7 +2946,7 @@
  {
   "title": "Multivariate Statistical Network Monitoring–Sensor: An effective tool for real-time monitoring and anomaly detection in complex networks and systems",
   "year": 2020,
-  "date": "2020-05-01",
+  "date": "2020-05-13",
   "type": "journal-article",
   "venue": "International Journal of Distributed Sensor Networks",
   "publisher": "Hindawi Publishing Corporation",
@@ -3048,7 +3048,7 @@
    "doi": "https://doi.org/10.3390/app10051775",
    "pdf": "https://www.mdpi.com/2076-3417/10/5/1775/pdf?version=1583331586"
   },
-  "citations": 159,
+  "citations": 160,
   "openAccess": true,
   "scope": null,
   "id": "2020-towards-reliable-comparison-evaluation-network-intrusion-detection"
@@ -3082,7 +3082,7 @@
   "links": {
    "doi": "https://doi.org/10.1016/j.telpol.2020.101937"
   },
-  "citations": 263,
+  "citations": 264,
   "openAccess": false,
   "scope": null,
   "id": "2020-artificial-intelligence-from-ethics-law"
@@ -5410,7 +5410,7 @@
   "links": {
    "oa": "https://dialnet.unirioja.es/descarga/articulo/6029272.pdf"
   },
-  "citations": 4,
+  "citations": 5,
   "openAccess": true,
   "scope": null,
   "id": "2016-concepto-arma-cibernetica-marco-internacional-una-aproximacion"
@@ -5732,7 +5732,7 @@
   "links": {
    "doi": "https://doi.org/10.1007/s10922-014-9340-6"
   },
-  "citations": 21,
+  "citations": 22,
   "openAccess": false,
   "scope": null,
   "id": "2015-model-incident-tickets-correlation-network-management"
@@ -6183,7 +6183,7 @@
  {
   "title": "Survey and taxonomy of botnet research through life-cycle",
   "year": 2013,
-  "date": "2013-08-01",
+  "date": "2013-08-30",
   "type": "journal-article",
   "venue": "ACM Computing Surveys",
   "publisher": "Association for Computing Machinery",
@@ -6218,10 +6218,11 @@
   ],
   "projects": [],
   "links": {
-   "doi": "https://doi.org/10.1145/2501654.2501659"
+   "doi": "https://doi.org/10.1145/2501654.2501659",
+   "pdf": "https://dl.acm.org/doi/pdf/10.1145/2501654.2501659"
   },
   "citations": 141,
-  "openAccess": false,
+  "openAccess": true,
   "scope": null,
   "id": "2013-survey-taxonomy-botnet-research-through-life-cycle"
  },
@@ -6320,7 +6321,7 @@
   "links": {
    "doi": "https://doi.org/10.1016/j.comnet.2012.10.022"
   },
-  "citations": 188,
+  "citations": 189,
   "openAccess": false,
   "scope": null,
   "id": "2013-model-based-survey-alert-correlation-techniques"
